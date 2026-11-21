@@ -13,6 +13,8 @@ class PlayerInstance:
 
         # Wird nicht gespeichert: True, sobald im aktuellen Kampf Eingaben ankamen
         self.inBattle: bool = False
+        # Wird nicht gespeichert: der Shop, den die App zuletzt bekommen hat
+        self.lastShop: dict = {}
 
         # Main Player Items
         self.name: str | None = None
@@ -40,6 +42,7 @@ class PlayerInstance:
         self.quests: list[dict[str, int]] = [{"id": 94, "progress": 4}]
         self.doneQuests: list[int] = []
         self.milestones: list[int] = []  # abgeholte Meilensteine im Weltenpfad
+        self.trophyMilestones: list[int] = []  # abgeholte Belohnungen der Trophy League
 
     def toDict(self) -> dict:
         """Kompletter Spielstand, so wie er in die DB geschrieben wird."""
@@ -59,6 +62,7 @@ class PlayerInstance:
             "quests": self.quests,
             "doneQuests": self.doneQuests,
             "milestones": self.milestones,
+            "trophyMilestones": self.trophyMilestones,
         }
 
     # Alter Name bleibt erhalten, damit bestehender Code weiter funktioniert
@@ -80,6 +84,7 @@ class PlayerInstance:
         self.quests = copy.deepcopy(data.get("quests", self.quests))
         self.doneQuests = list(data.get("doneQuests", []))
         self.milestones = list(data.get("milestones", []))
+        self.trophyMilestones = list(data.get("trophyMilestones", []))
         self.ensureBonusMembers()
         self.addExp(0)  # korrigiert zu große XP-Werte aus älteren Spielständen
 
@@ -115,11 +120,18 @@ class PlayerInstance:
 
     # ---- Weltenpfad ----
     def claimMilestone(self, milestoneID: int) -> bool:
-        """Merkt sich den Meilenstein und schreibt die Belohnung gut. False = schon abgeholt."""
+        """Command 517: Weltenpfad (4700000 + Zeile) oder Trophy League (1600000 + Zeile) abholen.
+        Merkt sich die ID und schreibt die Belohnung gut. False = schon abgeholt oder unbekannt."""
         from Classes.Utilities import GameData
-        if milestoneID in self.milestones:
+        if 4700000 <= milestoneID < 4800000:
+            claimed, reward = self.milestones, GameData.milestoneReward(milestoneID)
+        elif 1600000 <= milestoneID < 1700000:
+            claimed, reward = self.trophyMilestones, GameData.trophyMilestoneReward(milestoneID)
+        else:
+            print(f"[PlayerInstance::] Abholen von {milestoneID}: unbekannte Klasse, ignoriert")
             return False
-        reward = GameData.milestoneReward(milestoneID)
+        if milestoneID in claimed:
+            return False
         if reward:
             if reward["resource"] and reward["amount"] > 0:
                 rid = GameData.resourceIdByName(reward["resource"])
@@ -130,8 +142,8 @@ class PlayerInstance:
                 if cid is not None and cid not in {m.get("id") for m in self.members}:
                     self.members.append({"id": cid})
         else:
-            print(f"[PlayerInstance::] Keine Belohnung in den Spieldaten für Meilenstein {milestoneID}")
-        self.milestones.append(milestoneID)
+            print(f"[PlayerInstance::] Keine Belohnung in den Spieldaten für {milestoneID}")
+        claimed.append(milestoneID)
         return True
 
     def addExp(self, amount: int):
@@ -168,6 +180,54 @@ class PlayerInstance:
         self.skins.append(skinGlobalID)
         return True
 
+    def buyOffer(self, offerIndex: int) -> bool:
+        """Command 519: Angebot aus dem Shop gekauft (Nummer = "index" des Angebots im zuletzt gesendeten Shop)."""
+        from Classes.Utilities import RewardConfig as R
+        offer = None
+        for offers in self.lastShop.values():
+            for candidate in offers:
+                if candidate.get("index") == offerIndex:
+                    offer = candidate
+        if offer is None:
+            print(f"[PlayerInstance::] Kauf von Angebot {offerIndex}: nicht im zuletzt gesendeten Shop")
+            return False
+        kind, cost, costRes = offer.get("type"), offer.get("cost", 0), offer.get("resourceID", 0)
+        if kind == "skin":
+            skinID = offer["itemID"]
+            if skinID in self.skins:
+                return False
+            self.spendResource(costRes, cost)
+            self.skins.append(skinID)
+        elif kind == "pin":
+            if offer["itemID"] in self.pins:
+                return False
+            self.spendResource(costRes, cost)
+            self.pins.append(offer["itemID"])
+        elif kind in ("coins", "elixir"):
+            if cost > 0:
+                self.spendResource(costRes, cost)
+            if offer.get("rewardResource") is not None:
+                self.addResource(offer["rewardResource"], offer.get("rewardAmount", 0))
+        else:
+            print(f"[PlayerInstance::] Angebot {offerIndex} hat keinen bekannten Typ")
+            return False
+        print(f"[PlayerInstance::] Angebot {offerIndex} gekauft ({kind})")
+        return True
+
+    def equipSkin(self, skinGlobalID: int) -> bool:
+        """Command 521: Skin für den zugehörigen Charakter ausrüsten."""
+        from Classes.Utilities import RewardConfig as R
+        from Classes.Utilities import GameData
+        skinIdx = skinGlobalID - R.SKIN_CLASS_BASE
+        for idx, row in GameData.namedRows("skins.csv"):
+            if idx == skinIdx:
+                cid = GameData.characterIdByName(row.get("Character"))
+                for member in self.members:
+                    if member.get("id") == cid:
+                        member["skin"] = skinIdx
+                        return True
+        return False
+
     def claimPin(self, pinGlobalID: int) -> bool:
         """Command 536: Pin freigeschaltet."""
         if pinGlobalID in self.pins:
@@ -190,6 +250,10 @@ class PlayerInstance:
         for cid in R.BONUS_MEMBER_IDS:
             if cid not in have:
                 self.members.append({"id": cid})
+        # Skins, die immer freigeschaltet sein sollen (globale ID = 5500000 + Skin-Nr.)
+        for skinID in getattr(R, "BONUS_SKIN_IDS", []):
+            if skinID not in self.skins:
+                self.skins.append(skinID)
 
     def applyBattleReward(self):
         from Classes.Utilities import RewardConfig as R

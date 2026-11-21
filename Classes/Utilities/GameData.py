@@ -55,19 +55,29 @@ def resourceCap(resourceID: int):
     return None
 
 
-def milestoneReward(milestoneID: int):
-    """Gibt {"resource": Name, "amount": int, "character": Name} zurück (Felder können leer sein)."""
-    rows = _rows("exp_milestones.csv")
-    i = milestoneID - MILESTONE_BASE
-    if not 0 <= i < len(rows):
+TROPHY_MILESTONE_BASE = 1600000  # Trophy-League-Belohnung = 1600000 + Zeile in trophy_milestones.csv
+
+
+def _rewardFrom(csvName: str, index: int):
+    """{"resource": Name, "amount": int, "character": Name} für eine Zeile (Felder können leer sein)."""
+    rows = _rows(csvName)
+    if not 0 <= index < len(rows):
         return None
-    row = rows[i]
+    row = rows[index]
     amount = row.get("ResourceAmount") or "0"
     return {
         "resource": row.get("Resource") or "",
         "amount": int(amount) if amount.isdigit() else 0,
         "character": row.get("Character") or "",
     }
+
+
+def milestoneReward(milestoneID: int):
+    return _rewardFrom("exp_milestones.csv", milestoneID - MILESTONE_BASE)
+
+
+def trophyMilestoneReward(milestoneID: int):
+    return _rewardFrom("trophy_milestones.csv", milestoneID - TROPHY_MILESTONE_BASE)
 
 
 def namedRows(csvName: str) -> list:

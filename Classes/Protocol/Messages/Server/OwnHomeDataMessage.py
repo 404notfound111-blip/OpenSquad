@@ -119,10 +119,12 @@ class OwnHomeDataMessage(PiranhaMessage):
         if reflected.reflectArray(0, "premium_milestones") != 0:
             reflected.reflectExitArray()
 
-        if reflected.reflectArray(0, "trophy_milestones") != 0:
+        if reflected.reflectArray(1 if player.trophyMilestones else 0, "trophy_milestones") != 0:
+            reflected.reflectNextInt(player.trophyMilestones)
             reflected.reflectExitArray()
 
-        if reflected.reflectArray(0, "trophy_milestones") != 0:
+        if reflected.reflectArray(1 if player.trophyMilestones else 0, "trophy_milestones") != 0:
+            reflected.reflectNextInt(player.trophyMilestones)
             reflected.reflectExitArray()
 
         # LABEL_57

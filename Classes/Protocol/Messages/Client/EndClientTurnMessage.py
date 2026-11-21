@@ -30,7 +30,7 @@ class EndClientTurnMessage(PiranhaMessage):
 
             self.commands.append({"id": commandID})
 
-            if commandID in (505, 517, 535, 536, 540):
+            if commandID in (505, 517, 519, 521, 535, 536, 540):
                 from Classes.Protocol.Commands.Client.LogicSimpleCommands import LogicSimpleCommand
                 commandInstance = LogicSimpleCommand(self.payload, commandID)
                 print(f'[EndClientTurnMessage::] Created command with type: {commandID}, LogicSimpleCommand')

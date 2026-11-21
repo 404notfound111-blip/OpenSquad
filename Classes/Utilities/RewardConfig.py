@@ -21,6 +21,9 @@ RESOURCE_CAPS = {1: 500000, 4: 150}
 # Charaktere = Zeilennummer in characters.csv: Witch 6, Medic 19, Barbarian King 52
 BONUS_MEMBER_IDS = [6, 19, 52]
 
+# Skins, die immer freigeschaltet sind (5500000 + Nummer; Goblin_Ninja = 5500002)
+BONUS_SKIN_IDS = [5500002]
+
 # ---------------- Shop ----------------
 SHOP_ENABLED = True          # False = der alte Shop aus offers.json
 SHOP_REFRESH_HOURS = 24      # Angebote wechseln alle X Stunden
@@ -35,3 +38,5 @@ SHOP_PIN_CATEGORY = "special"  # in welchem Shop-Bereich die Pins erscheinen: sp
 SKIN_CLASS_BASE = 5500000    # bestätigt durch Command 535 im Log
 EMOTE_CLASS_BASE = 4200000   # bestätigt durch Command 536 im Log (Pins)
 COUNT_BLANK_ROWS = False     # bestätigt: Zeilen ohne Namen zählen nicht
+
+SHOP_ELIXIR_SLOTS = 1
