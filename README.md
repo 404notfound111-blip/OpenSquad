@@ -3,7 +3,7 @@
 - An experimental [Squad Busters](https://squadbusters.supercell.com/) server (v1.1516.1) written in Python.
 
 ![Screenshot](image-2.png)
-
+![Screenshot](image.png)
 ## What's working?
 - Home
 - Account Creation
