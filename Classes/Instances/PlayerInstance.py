@@ -206,7 +206,13 @@ class PlayerInstance:
         elif kind in ("coins", "elixir"):
             if cost > 0:
                 self.spendResource(costRes, cost)
-            if offer.get("rewardResource") is not None:
+            target = offer.get("character")
+            if kind == "elixir" and target is not None:
+                for member in self.members:                      # Elixir geht auf den Charakter des Angebots
+                    if member.get("id") == target:
+                        member["pts"] = member.get("pts", 0) + offer.get("rewardAmount", 0)
+                        break
+            elif offer.get("rewardResource") is not None:
                 self.addResource(offer["rewardResource"], offer.get("rewardAmount", 0))
         else:
             print(f"[PlayerInstance::] Angebot {offerIndex} hat keinen bekannten Typ")

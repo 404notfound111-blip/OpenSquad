@@ -54,11 +54,38 @@ class EndClientTurnMessage(PiranhaMessage):
                     f"[EndClientTurnMessage::] Skipped unimplemented command with type: {commandID} {''.join(f'(next {commandsLeft} command(s) might have trouble being decoded)' if commandsLeft != 0 else '')}")
 
     def execute(self, receiver):
+        refreshHome = False
         for command in self.commands:
             if "instance" not in command: continue
 
+            if self._isElixirPurchase(receiver["Player"], command["instance"]):
+                refreshHome = True
             command["instance"].execute(receiver)
         receiver["ClientConnection"].db.savePlayer(receiver["Player"])
+
+        # Test: nach einem Elixir-Kauf das Home-Paket erneut senden, damit die App die neuen pts sofort zeigt.
+        # Schalter: SHOP_REFRESH_AFTER_ELIXIR in RewardConfig.py (Standard: aus).
+        if refreshHome:
+            from Classes.Utilities import RewardConfig as R
+            if getattr(R, "SHOP_REFRESH_AFTER_ELIXIR", False):
+                try:
+                    from Classes.Protocol.Messages.Server.OwnHomeDataMessage import OwnHomeDataMessage
+                    receiver["ClientConnection"].messaging.send(receiver, OwnHomeDataMessage())
+                    print("[EndClientTurnMessage::] Home-Paket nach Elixir-Kauf erneut gesendet")
+                except Exception:
+                    import traceback
+                    traceback.print_exc()
+
+    @staticmethod
+    def _isElixirPurchase(player, instance) -> bool:
+        """True, wenn der Command ein Kauf (519) eines Elixir-Angebots aus dem zuletzt gesendeten Shop ist."""
+        if getattr(instance, "commandID", None) != 519:
+            return False
+        for offers in getattr(player, "lastShop", {}).values():
+            for offer in offers:
+                if offer.get("index") == getattr(instance, "value", None):
+                    return offer.get("type") == "elixir"
+        return False
 
 
     def getMessageType(self):

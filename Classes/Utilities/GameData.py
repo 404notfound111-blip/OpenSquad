@@ -92,15 +92,25 @@ def namedRows(csvName: str) -> list:
     return result
 
 
+def dealRows() -> list:
+    """[(Nummer, Zeile)] für deals.csv. Die App zählt hier die leeren Fortsetzungszeilen mit
+    (Vermutung aus dem Shop-Test: Nummer 10 zeigte auf das kostenlose Elixir). Umschaltbar mit
+    RewardConfig.DEALS_RAW_INDEX = False."""
+    from Classes.Utilities import RewardConfig as R
+    if getattr(R, "DEALS_RAW_INDEX", True):
+        return [(raw, row) for raw, row in enumerate(_rows("deals.csv")) if row.get("Name")]
+    return namedRows("deals.csv")
+
+
 def dealIndex(dealName: str) -> int:
-    for idx, row in namedRows("deals.csv"):
+    for idx, row in dealRows():
         if row.get("Name") == dealName:
             return idx
     return 0
 
 
 def dealRow(dealName: str) -> dict:
-    for idx, row in namedRows("deals.csv"):
+    for idx, row in dealRows():
         if row.get("Name") == dealName:
             return row
     return {}
@@ -133,3 +143,21 @@ def skinPrice(skinIdx: int) -> int:
                     pass
             return {"1": 1500, "2": 2000}.get(row.get("Rarity"), 1000)
     return 1000
+
+
+def dealValues(dealName: str) -> list:
+    """Alle Werte aus ValueForExpLeague eines Deals (Hauptzeile + leere Fortsetzungszeilen), eine Zahl pro Liga."""
+    rows = _rows("deals.csv")
+    values = []
+    for i, row in enumerate(rows):
+        if row.get("Name") == dealName:
+            j = i
+            while True:
+                v = (rows[j].get("ValueForExpLeague") or "").strip()
+                if v.isdigit():
+                    values.append(int(v))
+                j += 1
+                if j >= len(rows) or rows[j].get("Name"):
+                    break
+            break
+    return values

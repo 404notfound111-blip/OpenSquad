@@ -6,10 +6,14 @@ from Classes.Utilities import GameData
 from Classes.Utilities import RewardConfig as R
 
 FREE_GOLD_DEALS = ["GoldSmallFree", "GoldMidFree", "GoldBigFree", "GoldHugeFree", "GoldEpicFree"]
-# Welcher Typ in welchen Shop-Bereich kommt. Bestätigt ist nur "skin" -> "s" (die Skins erscheinen dort).
-# Vermutung: "i" = Items (Gold, Elixir), "e" = Emotes (Pins), "special" = Spezialangebote.
-DEFAULT_CATEGORY_MAP = {"skin": "s", "pin": "e", "coins": "i", "elixir": "i"}
+# Welcher Typ in welchen Shop-Bereich kommt. Aus den Screenshots:
+#   "s" = Cosmetics-Bereich (blau, Skins) - bestätigt.
+#   Der Elixir-Bereich (4 Felder, lila) bekommt offenbar einen der Bereiche special / i / e (siehe PROBE-Test).
+#   Der Resources-Bereich (grün) besteht nur aus festen Paketen der App (resource_packs.csv), dort gibt es keine Felder für den Server.
+DEFAULT_CATEGORY_MAP = {"skin": "s", "pin": "s", "coins": "special", "elixir": "i"}
 ELIXIR_DEALS = ["PowerPointsSmall", "PowerPointsMid", "PowerPointsBig", "PowerPointsHuge", "PowerPointsEpic"]
+# Modus 'native': Deals, die die App selbst für Charakter-Elixir benutzt (10 Elixir für 5 Diamanten, Vermutung aus deals.csv + Screenshot)
+NATIVE_ELIXIR_DEALS = ["PlayablePowerPoints2", "PlayablePowerPoints3"]
 
 
 def _rng(player) -> random.Random:
@@ -94,17 +98,44 @@ def _pickPins(player, rng) -> list:
 
 
 def _pickCoins(rng) -> list:
-    deals = dict((row.get("Name"), (idx, row)) for idx, row in GameData.namedRows("deals.csv"))
+    deals = dict((row.get("Name"), (idx, row)) for idx, row in GameData.dealRows())
     names = [n for n in FREE_GOLD_DEALS if n in deals]
     rng.shuffle(names)
     return [deals[n] for n in names[: R.SHOP_COIN_SLOTS]]
 
 
-def _pickElixir(rng) -> list:
-    deals = dict((row.get("Name"), (idx, row)) for idx, row in GameData.namedRows("deals.csv"))
+def _pickElixir(rng, native=False) -> list:
+    deals = dict((row.get("Name"), (idx, row)) for idx, row in GameData.dealRows())
+    if native:
+        slots = R.SHOP_ELIXIR_SLOTS
+        names = [NATIVE_ELIXIR_DEALS[i % len(NATIVE_ELIXIR_DEALS)] for i in range(slots)]
+        return [deals[n] for n in names if n in deals]
     names = [n for n in ELIXIR_DEALS if n in deals]
     rng.shuffle(names)
     return [deals[n] for n in names[: R.SHOP_ELIXIR_SLOTS]]
+
+
+def _probe(player, rng) -> dict:
+    """Test: jeder Bereich bekommt 2 verschiedene Skins, damit man sieht, welcher Bereich wo erscheint."""
+    ownedChars = _ownedCharacterNames(player)
+    ownedSkins = set(player.skins) | {s - R.SKIN_CLASS_BASE for s in player.skins}
+    usable = [(idx, row) for idx, row in GameData.namedRows("skins.csv")
+              if (row.get("CosmeticPrice") or row.get("Rarity") in ("1", "2"))
+              and (row.get("Disabled") or "").upper() != "TRUE" and idx not in ownedSkins]
+    mine = [c for c in usable if c[1].get("Character") in ownedChars]
+    others = [c for c in usable if c not in mine]
+    rng.shuffle(mine); rng.shuffle(others)
+    picks = (mine + others)[:8]
+    shop, counter, report = {"special": [], "i": [], "e": [], "s": []}, 0, {}
+    for n, (idx, row) in enumerate(picks):
+        category = ["special", "i", "e", "s"][n // 2]
+        offer = _skinOffer(counter, idx)
+        shop[category].append(offer)
+        report.setdefault(category, []).append(row.get("Name"))
+        counter += 1
+    print("[ShopGenerator::] PROBE - Skins pro Bereich:", report)
+    player.lastShop = shop
+    return shop
 
 
 def buildOffers(player, fallback: dict) -> dict:
@@ -113,6 +144,8 @@ def buildOffers(player, fallback: dict) -> dict:
         return fallback
     try:
         rng = _rng(player)
+        if getattr(R, "SHOP_PROBE", False):
+            return _probe(player, rng)
         shop = {"special": [], "i": [], "e": [], "s": []}
         categoryMap = dict(DEFAULT_CATEGORY_MAP)
         categoryMap.update(getattr(R, "SHOP_CATEGORY_MAP", {}))
@@ -129,23 +162,53 @@ def buildOffers(player, fallback: dict) -> dict:
             amount = int(row.get("ValueForExpLeague") or 100)
             offers.append((categoryMap["coins"], {"type": "coins", "cost": 0, "amount": amount,
                                  "rewardResource": R.COINS_RESOURCE_ID, "rewardAmount": amount,
-                                 "offerID": idx, "itemID": 0, "resourceID": 1}))
+                                 "offerID": idx, "itemID": 300000 + R.COINS_RESOURCE_ID, "resourceID": 1}))
 
-        for idx, row in _pickElixir(rng):
-            amount = int(row.get("ValueForExpLeague") or 10)
-            offers.append((categoryMap["elixir"], {"type": "elixir", "cost": int(row.get("CostAmount") or 0), "amount": amount,
-                                 "rewardResource": GameData.resourceIdByName("PowerTokens"), "rewardAmount": amount,
-                                 "offerID": idx, "itemID": 0, "resourceID": 0}))   # bezahlt mit Diamanten
+        elixirCategories = list(getattr(R, "SHOP_ELIXIR_CATEGORIES", [categoryMap["elixir"]]))
+        elixirRes = GameData.resourceIdByName("PowerTokens")
+        league = max(1, int(getattr(R, "SHOP_ELIXIR_LEAGUE", 5)))      # Menge und Stärke hängen von der Liga ab
+        mode = getattr(R, "SHOP_ELIXIR_ITEM", "none")                 # none | character | resource | pts | native
+        ownedIds = [m.get("id") for m in player.members if m.get("id") is not None]
+        rng.shuffle(ownedIds)
+        for n, (idx, row) in enumerate(_pickElixir(rng, native=(mode == "native"))):
+            values = GameData.dealValues(row.get("Name")) or [10]
+            amount = values[min(league, len(values)) - 1]
+            offer = {"type": "elixir", "cost": int(row.get("CostAmount") or 0), "amount": amount,
+                     "rewardResource": elixirRes, "rewardAmount": amount,
+                     "offerID": idx, "itemID": 0, "resourceID": 0}      # bezahlt mit Diamanten
+            if mode == "resource":
+                offer["itemID"] = 300000 + (elixirRes or 0)
+            elif mode == "pts" and ownedIds:
+                # Anzeige wie 'resource' (die App zeigt die Karte), gebucht wird aber auf pts eines besessenen Charakters
+                wanted = [c for c in getattr(R, "SHOP_ELIXIR_TARGET_IDS", []) if c in ownedIds]
+                targets = wanted or ownedIds
+                offer["itemID"] = 300000 + (elixirRes or 0)
+                offer["character"] = targets[n % len(targets)]
+            elif mode == "native" and ownedIds:
+                # Karte wie die der App selbst: Charakter im Feld d, Deal PlayablePowerPoints (10 Elixir / 5 Diamanten)
+                wanted = [c for c in getattr(R, "SHOP_ELIXIR_TARGET_IDS", []) if c in ownedIds]
+                targets = wanted or ownedIds
+                cid = targets[n % len(targets)]
+                offer["itemID"] = 800000 + cid
+                offer["character"] = cid
+            elif mode == "character" and ownedIds:
+                cid = ownedIds[n % len(ownedIds)]                      # Elixir für einen bestimmten Charakter
+                offer["itemID"] = 800000 + cid
+                offer["character"] = cid
+            offers.append((elixirCategories[n % len(elixirCategories)], offer))
 
         for idx, row in _pickSkins(player, rng):
             offers.append((categoryMap["skin"], _skinOffer(0, idx)))
 
         order = {"special": 0, "i": 1, "e": 2, "s": 3}
         for category, offer in sorted(offers, key=lambda t: order.get(t[0], 9)):
+            offer["bLimit"] = bool(getattr(R, "SHOP_BLIMIT", False))   # Test: True = Angebot nur einmal kaufbar
             offer["index"] = counter
             counter += 1
             shop[category].append(offer)
         print("[ShopGenerator::] Shop gesendet:", {c: [(o["type"], o["index"], o["cost"]) for o in v] for c, v in shop.items()})
+        print("[ShopGenerator::] Elixir-Debug: mode=%s league=%s -> %s" % (mode, league,
+              [(o["index"], "offerID", o["offerID"], "amount", o["amount"], "d", o["itemID"], "cost", o["cost"], "char", GameData.characterNameById(o["character"]) if "character" in o else None) for o in shop["i"]]))
         player.lastShop = shop   # damit ein Kauf (Command 519, Angebots-Nr.) dem richtigen Angebot zugeordnet werden kann
         return shop
     except Exception:

@@ -26,7 +26,8 @@ class LogicShopEntry(LogicReflectable):
             for offer in offers["s"]: cls.reflectOffer(reflector, offer)
             reflector.reflectExitArray()
 
-        LogicTimeObject.reflect(reflector, 1000)
+        from Classes.Utilities import RewardConfig as R
+        LogicTimeObject.reflect(reflector, int(getattr(R, "SHOP_TIMER_TICKS", 1000)))   # Zahl bis "New Deals in" (Einheit wird getestet)
         reflector.reflectExitObject()
 
     @classmethod
@@ -38,5 +39,5 @@ class LogicShopEntry(LogicReflectable):
         reflector.reflectBool(offer.get("bLimit", False), "bLimit", False)
         reflector.reflectInt(5200000 + offer["offerID"], "dd", 5200000)
         reflector.reflectInt(offer.get("itemID", 0), "d", 0)
-        reflector.reflectInt(300000 + offer.get("resourceID", 0), "cr", 300000)
+        reflector.reflectInt(300000 + offer.get("resourceID", 0), "cr", -1)
         reflector.currentArrayIndex += 1
