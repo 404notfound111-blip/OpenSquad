@@ -4,6 +4,7 @@
 
 ![Screenshot](image-2.png)
 ![Screenshot](image.png)
+![Screenshot](image-3.png)
 ## What's working?
 - Home
 - Account Creation
