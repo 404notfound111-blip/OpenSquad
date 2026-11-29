@@ -11,10 +11,26 @@
 - Setting Player Name
 - you can play battles
 - progression will be saved
-- shop is working
+- shop
 
 ## Setup Process
 To use this server, you need a pre-patched client which you can get [here](https://mega.nz/file/vscRxA6R#b4-RQ90YB9SqjCDKr_JkgawVDZ8TF6E2F0DCp3aVaFo). The client is set to connect locally by default, but the script's (`libhaccycat.so`) not compiled - so you're free to host servers.
+
+............................
+How to run on Pc:
+
+How to run on an android phone incase you dont have a pc:
+1.Download and install the pre-patched client on your android device 
+2.Download Termux from [here](https://f-droid.org/packages/com.termux/) than go to settings>apps>Termux>Battery and choose unrestricted because android kills some things that are running in the background
+3.Run this commands to install Python and Git:pkg install python 
+pkg install git
+pip install setuptools
+4.Download the fork with this command: git clone https://github.com/404notfound111-blip/OpenSquad
+5.when it finished downloading switch in the folder with the command: cd OpenSquad
+6.run python cryptoInstaller.py to install the Cryptography library
+7.run python Main.py to start the server
+if you do this version,you dont have to change the ip.
+
 
 Install the Cryptography library by running `cryptoInstaller.py`. After that's done, you can run the server by running the `Main.py` file.
 

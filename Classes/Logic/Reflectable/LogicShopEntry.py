@@ -5,7 +5,7 @@ from Classes.Logic.Reflector.LogicJSONOutReflector import LogicJSONOutReflector
 class LogicShopEntry(LogicReflectable):
 
     @classmethod
-    def reflect(cls, reflector: LogicJSONOutReflector, offers: dict) -> None:
+    def reflect(cls, reflector: LogicJSONOutReflector, offers: dict, timerTicks=None) -> None:
         reflector.reflectObject("shop")
 
         reflector.reflectInt(sum(len(offers.get(category, [])) for category in ["special", "i", "e", "s"]), "id", 0)
@@ -27,7 +27,8 @@ class LogicShopEntry(LogicReflectable):
             reflector.reflectExitArray()
 
         from Classes.Utilities import RewardConfig as R
-        LogicTimeObject.reflect(reflector, int(getattr(R, "SHOP_TIMER_TICKS", 1000)))   # Zahl bis "New Deals in" (Einheit wird getestet)
+        ticks = timerTicks if timerTicks is not None else int(getattr(R, "SHOP_TIMER_TICKS", 1000))
+        LogicTimeObject.reflect(reflector, int(ticks))   # Zahl bis "New Deals in"
         reflector.reflectExitObject()
 
     @classmethod
@@ -39,5 +40,6 @@ class LogicShopEntry(LogicReflectable):
         reflector.reflectBool(offer.get("bLimit", False), "bLimit", False)
         reflector.reflectInt(5200000 + offer["offerID"], "dd", 5200000)
         reflector.reflectInt(offer.get("itemID", 0), "d", 0)
-        reflector.reflectInt(300000 + offer.get("resourceID", 0), "cr", -1)
+        # Gratis-Karte: "cr" weglassen, dann zeigt die App "FREE"
+        reflector.reflectInt(-1 if offer.get("free") else 300000 + offer.get("resourceID", 0), "cr", -1)
         reflector.currentArrayIndex += 1

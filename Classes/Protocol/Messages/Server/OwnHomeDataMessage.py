@@ -83,7 +83,7 @@ class OwnHomeDataMessage(PiranhaMessage):
     def reflectJSON(self, player: PlayerInstance, shop: dict):
         reflected = LogicJSONOutReflector({}) # Start off with base data
 
-        LogicShopEntry.reflect(reflected, shop)
+        LogicShopEntry.reflect(reflected, shop, getattr(player, "shopTimerTicks", None))
 
         # EventManager
         reflected.reflectObject("eventManager")

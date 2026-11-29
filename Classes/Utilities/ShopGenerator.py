@@ -55,7 +55,7 @@ def _skinOffer(index: int, skinIdx: int) -> dict:
     }
 
 
-def _pickSkins(player, rng) -> list:
+def _pickSkins(player, rng, exclude=()) -> list:
     ownedChars = _ownedCharacterNames(player)
     ownedSkins = set(player.skins) | {s - R.SKIN_CLASS_BASE for s in player.skins}
     candidates = [
@@ -64,6 +64,7 @@ def _pickSkins(player, rng) -> list:
         and (row.get("Disabled") or "").upper() != "TRUE"
         and row.get("Character") in ownedChars
         and idx not in ownedSkins
+        and idx not in exclude
     ]
     byChar = defaultdict(list)
     for idx, row in candidates:
@@ -82,7 +83,7 @@ def _pickSkins(player, rng) -> list:
     return chosen
 
 
-def _pickPins(player, rng) -> list:
+def _pickPins(player, rng, exclude=()) -> list:
     if R.EMOTE_CLASS_BASE is None:
         return []
     ownedChars = _ownedCharacterNames(player)
@@ -92,9 +93,58 @@ def _pickPins(player, rng) -> list:
         if row.get("Character") in ownedChars
         and (row.get("Disabled") or "").upper() != "TRUE"
         and idx not in ownedPins
+        and idx not in exclude
     ]
     rng.shuffle(candidates)
     return candidates[: R.SHOP_PIN_SLOTS]
+
+
+def freebieDay() -> int:
+    """Tageszähler. Wechselt jeden Tag um FREEBIE_RESET_UTC_HOUR (Standard 08:00 UTC = 9 Uhr Winter / 10 Uhr Sommer in Wien)."""
+    return int((time.time() - getattr(R, "FREEBIE_RESET_UTC_HOUR", 8) * 3600) // 86400)
+
+
+def _freebie(player, day: int):
+    """Das tägliche Gratis-Geschenk (erstes Feld im Cosmetics-Bereich). None, wenn heute schon abgeholt oder aus."""
+    repeat = getattr(R, "FREEBIE_TEST_REPEAT", False)                 # Test: Geschenk beliebig oft abholbar
+    if not getattr(R, "FREEBIE_ENABLED", True) or (getattr(player, "freebieDay", -1) == day and not repeat):
+        return None
+    frng = random.Random(f"{player.accountID}:freebie:{day}")      # jeden Tag neu gewürfelt, ohne Serie/Steigerung
+    lucky = frng.random() < float(getattr(R, "FREEBIE_SKIN_CHANCE", 0.10))
+    smallTypes = list(getattr(R, "FREEBIE_SMALL_TYPES", ["gems", "gold", "pin"]))
+    kind = getattr(R, "FREEBIE_FORCE", None) or ("skin" if lucky else frng.choice(smallTypes))
+    dealIdx = dict((row.get("Name"), idx) for idx, row in GameData.dealRows())
+    base = {"type": "freebie", "kind": kind, "day": day, "cost": 0, "free": True, "resourceID": 0}
+
+    if kind == "skin":
+        ownedChars = _ownedCharacterNames(player)
+        owned = set(player.skins) | {s - R.SKIN_CLASS_BASE for s in player.skins}
+        cands = [idx for idx, row in GameData.namedRows("skins.csv")
+                 if (row.get("CosmeticPrice") or row.get("Rarity") in ("1", "2"))
+                 and (row.get("Disabled") or "").upper() != "TRUE"
+                 and row.get("Character") in ownedChars and idx not in owned]
+        if cands:
+            idx = frng.choice(sorted(cands))
+            base.update({"amount": 1, "offerID": dealIdx.get("SkinCommon", 0), "itemID": R.SKIN_CLASS_BASE + idx, "skinIdx": idx})
+            return base
+        kind = base["kind"] = "gems"                                  # kein Skin mehr frei: Ersatz
+    if kind == "pin" and R.EMOTE_CLASS_BASE is not None:
+        ownedChars = _ownedCharacterNames(player)
+        owned = set(player.pins) | {p - R.EMOTE_CLASS_BASE for p in player.pins}
+        cands = [idx for idx, row in GameData.namedRows("emotes.csv")
+                 if row.get("Character") in ownedChars and (row.get("Disabled") or "").upper() != "TRUE" and idx not in owned]
+        if cands:
+            idx = frng.choice(sorted(cands))
+            base.update({"amount": 1, "offerID": dealIdx.get("EmoteCommon", 0), "itemID": R.EMOTE_CLASS_BASE + idx, "pinIdx": idx})
+            return base
+        kind = base["kind"] = "gems"
+    if kind == "gold":
+        amount = int(getattr(R, "FREEBIE_GOLD", 25))
+        base.update({"amount": amount, "offerID": dealIdx.get("GoldSmallFree", 0), "itemID": 300000 + R.COINS_RESOURCE_ID})
+        return base
+    amount = int(getattr(R, "FREEBIE_GEMS", 5))                       # gems (auch Ersatz)
+    base.update({"kind": "gems", "amount": amount, "offerID": dealIdx.get("DiamondsSmallFree", 0), "itemID": 300000})
+    return base
 
 
 def _pickCoins(rng) -> list:
@@ -152,7 +202,15 @@ def buildOffers(player, fallback: dict) -> dict:
         counter = 0
         offers = []   # (Kategorie, Angebot) in der Reihenfolge, in der LogicShopEntry sie schreibt
 
-        for idx, row in _pickPins(player, rng):
+        day = freebieDay()
+        freebie = _freebie(player, day)
+        if freebie:
+            offers.append((categoryMap["skin"], freebie))           # zuerst: wird das erste Feld im Cosmetics-Bereich
+            print(f"[ShopGenerator::] Gratis-Geschenk heute: {freebie['kind']} (Tag {day})")
+        exclPins = {freebie["pinIdx"]} if freebie and "pinIdx" in freebie else set()
+        exclSkins = {freebie["skinIdx"]} if freebie and "skinIdx" in freebie else set()
+
+        for idx, row in _pickPins(player, rng, exclPins):
             rare = row.get("Rarity") == "1"
             offers.append((categoryMap["pin"], {"type": "pin", "cost": 40 if rare else 20, "amount": 1,
                                          "offerID": GameData.dealIndex("EmoteRare" if rare else "EmoteCommon"),
@@ -169,13 +227,23 @@ def buildOffers(player, fallback: dict) -> dict:
         league = max(1, int(getattr(R, "SHOP_ELIXIR_LEAGUE", 5)))      # Menge und Stärke hängen von der Liga ab
         mode = getattr(R, "SHOP_ELIXIR_ITEM", "none")                 # none | character | resource | pts | native
         ownedIds = [m.get("id") for m in player.members if m.get("id") is not None]
-        rng.shuffle(ownedIds)
-        for n, (idx, row) in enumerate(_pickElixir(rng, native=(mode == "native"))):
+        eRng = random.Random(f"{player.accountID}:elixir:{getattr(player, 'elixirCycle', 0)}")   # neue Auswahl pro Durchgang
+        eRng.shuffle(ownedIds)
+        now = time.time()
+        lockUntil = getattr(player, "elixirLockUntil", 0)
+        locked = now < lockUntil
+        bought = set(getattr(player, "elixirBought", []))
+        picks = [] if locked else _pickElixir(eRng, native=(mode == "native"))
+        for n, (idx, row) in enumerate(picks):
+            if n in bought:
+                continue                                              # schon gekauft (bleibt auch nach Neustart weg)
             values = GameData.dealValues(row.get("Name")) or [10]
             amount = values[min(league, len(values)) - 1]
             offer = {"type": "elixir", "cost": int(row.get("CostAmount") or 0), "amount": amount,
                      "rewardResource": elixirRes, "rewardAmount": amount,
                      "offerID": idx, "itemID": 0, "resourceID": 0}      # bezahlt mit Diamanten
+            offer["slot"] = n
+            offer["slotCount"] = len(picks)
             if mode == "resource":
                 offer["itemID"] = 300000 + (elixirRes or 0)
             elif mode == "pts" and ownedIds:
@@ -197,9 +265,16 @@ def buildOffers(player, fallback: dict) -> dict:
                 offer["character"] = cid
             offers.append((elixirCategories[n % len(elixirCategories)], offer))
 
-        for idx, row in _pickSkins(player, rng):
+        for idx, row in _pickSkins(player, rng, exclSkins):
             offers.append((categoryMap["skin"], _skinOffer(0, idx)))
 
+        tps = float(getattr(R, "SHOP_TICKS_PER_SECOND", 20))          # Einheit des Timers (wird getestet)
+        if locked:
+            ticks = int(max(0, lockUntil - now) * tps)
+        else:
+            ticks = int(getattr(R, "SHOP_TIMER_TICKS", 1000))
+        player.shopTimerTicks = ticks
+        print(f"[ShopGenerator::] Elixir-Sperre: gesperrt={locked}, Timer={ticks} Ticks, schon gekauft={sorted(bought)}")
         order = {"special": 0, "i": 1, "e": 2, "s": 3}
         for category, offer in sorted(offers, key=lambda t: order.get(t[0], 9)):
             offer["bLimit"] = bool(getattr(R, "SHOP_BLIMIT", False))   # Test: True = Angebot nur einmal kaufbar

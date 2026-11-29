@@ -5,3 +5,6 @@ GameData/
 *.log
 dump*.txt
 rawlisten.py
+
+*.apk
+*.idsig

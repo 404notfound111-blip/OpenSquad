@@ -1,4 +1,4 @@
-import copy
+import copy, time
 
 
 class PlayerInstance:
@@ -43,6 +43,12 @@ class PlayerInstance:
         self.doneQuests: list[int] = []
         self.milestones: list[int] = []  # abgeholte Meilensteine im Weltenpfad
         self.trophyMilestones: list[int] = []  # abgeholte Belohnungen der Trophy League
+        # Elixir-Karten im Shop: Sperre nach dem Kauf aller Karten
+        self.elixirCycle: int = 0          # zählt hoch, wenn alle Karten gekauft wurden (neue Auswahl)
+        self.elixirBought: list = []       # gekaufte Karten (Platz-Nr.) im aktuellen Durchgang
+        self.elixirLockUntil: float = 0    # bis wann (Unix-Zeit) keine Elixir-Karten angeboten werden
+        self.shopTimerTicks = None         # wird nicht gespeichert: Wert für "New Deals in"
+        self.freebieDay: int = -1          # Tag (ab 08:00 UTC), an dem das Gratis-Geschenk zuletzt abgeholt wurde
 
     def toDict(self) -> dict:
         """Kompletter Spielstand, so wie er in die DB geschrieben wird."""
@@ -63,6 +69,10 @@ class PlayerInstance:
             "doneQuests": self.doneQuests,
             "milestones": self.milestones,
             "trophyMilestones": self.trophyMilestones,
+            "elixirCycle": self.elixirCycle,
+            "elixirBought": self.elixirBought,
+            "elixirLockUntil": self.elixirLockUntil,
+            "freebieDay": self.freebieDay,
         }
 
     # Alter Name bleibt erhalten, damit bestehender Code weiter funktioniert
@@ -85,6 +95,10 @@ class PlayerInstance:
         self.doneQuests = list(data.get("doneQuests", []))
         self.milestones = list(data.get("milestones", []))
         self.trophyMilestones = list(data.get("trophyMilestones", []))
+        self.elixirCycle = int(data.get("elixirCycle", 0))
+        self.elixirBought = list(data.get("elixirBought", []))
+        self.elixirLockUntil = float(data.get("elixirLockUntil", 0))
+        self.freebieDay = int(data.get("freebieDay", -1))
         self.ensureBonusMembers()
         self.addExp(0)  # korrigiert zu große XP-Werte aus älteren Spielständen
 
@@ -203,7 +217,33 @@ class PlayerInstance:
                 return False
             self.spendResource(costRes, cost)
             self.pins.append(offer["itemID"])
+        elif kind == "freebie":
+            day = offer.get("day")
+            if day is None or (self.freebieDay == day and not getattr(R, "FREEBIE_TEST_REPEAT", False)):
+                print(f"[PlayerInstance::] Gratis-Geschenk {offerIndex} heute schon abgeholt, ignoriert")
+                return False
+            what = offer.get("kind")
+            if what == "gems":
+                self.addResource(0, offer.get("amount", 0))
+            elif what == "gold":
+                self.addResource(R.COINS_RESOURCE_ID, offer.get("amount", 0))
+            elif what == "pin":
+                if offer["itemID"] not in self.pins:
+                    self.pins.append(offer["itemID"])
+            elif what == "skin":
+                if offer["itemID"] not in self.skins:
+                    self.skins.append(offer["itemID"])
+            else:
+                print(f"[PlayerInstance::] Gratis-Geschenk {offerIndex}: unbekannte Art {what}")
+                return False
+            self.freebieDay = day
+            print(f"[PlayerInstance::] Gratis-Geschenk abgeholt: {what}")
         elif kind in ("coins", "elixir"):
+            slot = offer.get("slot")
+            if kind == "elixir" and slot is not None:
+                if time.time() < self.elixirLockUntil or slot in self.elixirBought:
+                    print(f"[PlayerInstance::] Elixir-Angebot {offerIndex} gesperrt oder schon gekauft, ignoriert")
+                    return False
             if cost > 0:
                 self.spendResource(costRes, cost)
             target = offer.get("character")
@@ -217,8 +257,22 @@ class PlayerInstance:
         else:
             print(f"[PlayerInstance::] Angebot {offerIndex} hat keinen bekannten Typ")
             return False
+        if kind == "elixir" and offer.get("slot") is not None:
+            self._elixirSlotBought(offer["slot"], offer.get("slotCount", 0))
         print(f"[PlayerInstance::] Angebot {offerIndex} gekauft ({kind})")
         return True
+
+    def _elixirSlotBought(self, slot: int, slotCount: int):
+        """Merkt sich die gekaufte Elixir-Karte. Sind alle gekauft, beginnt die Sperre (ELIXIR_COOLDOWN_HOURS)."""
+        from Classes.Utilities import RewardConfig as R
+        if slot not in self.elixirBought:
+            self.elixirBought.append(slot)
+        if slotCount > 0 and len(set(self.elixirBought)) >= slotCount:
+            hours = getattr(R, "ELIXIR_COOLDOWN_HOURS", 12)
+            self.elixirLockUntil = time.time() + hours * 3600
+            self.elixirBought = []
+            self.elixirCycle += 1
+            print(f"[PlayerInstance::] Alle Elixir-Karten gekauft, Sperre {hours} h")
 
     def equipSkin(self, skinGlobalID: int) -> bool:
         """Command 521: Skin für den zugehörigen Charakter ausrüsten."""
