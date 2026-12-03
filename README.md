@@ -21,7 +21,7 @@ To use this server, you need a pre-patched client which you can get [here](https
 How to run on an android phone incase you dont have a pc:
 - Download and install the pre-patched client on your android device 
 - Download Termux from [here](https://f-droid.org/packages/com.termux/) than go to settings>apps>Termux>Battery and choose unrestricted 
-- Run this commands to install Python,Git and setuptools:`pkg install python` 
+- Open Termux and run these commands to install Python,Git and setuptools:`pkg install python` 
   `pkg install git`
   `pip install setuptools`
 - Download the fork with this command: `git clone https://github.com/404notfound111-blip/OpenSquad`

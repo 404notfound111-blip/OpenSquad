@@ -49,6 +49,7 @@ class PlayerInstance:
         self.elixirLockUntil: float = 0    # bis wann (Unix-Zeit) keine Elixir-Karten angeboten werden
         self.shopTimerTicks = None         # wird nicht gespeichert: Wert für "New Deals in"
         self.freebieDay: int = -1          # Tag (ab 08:00 UTC), an dem das Gratis-Geschenk zuletzt abgeholt wurde
+        self.selectedPins: list = [None, None, None, None]   # Pins in den 4 Kampf-Plätzen (globale IDs)
 
     def toDict(self) -> dict:
         """Kompletter Spielstand, so wie er in die DB geschrieben wird."""
@@ -73,6 +74,7 @@ class PlayerInstance:
             "elixirBought": self.elixirBought,
             "elixirLockUntil": self.elixirLockUntil,
             "freebieDay": self.freebieDay,
+            "selPins": self.selectedPins,
         }
 
     # Alter Name bleibt erhalten, damit bestehender Code weiter funktioniert
@@ -99,6 +101,8 @@ class PlayerInstance:
         self.elixirBought = list(data.get("elixirBought", []))
         self.elixirLockUntil = float(data.get("elixirLockUntil", 0))
         self.freebieDay = int(data.get("freebieDay", -1))
+        sel = list(data.get("selPins", []))[:4]
+        self.selectedPins = sel + [None] * (4 - len(sel))
         self.ensureBonusMembers()
         self.addExp(0)  # korrigiert zu große XP-Werte aus älteren Spielständen
 
@@ -273,6 +277,16 @@ class PlayerInstance:
             self.elixirBought = []
             self.elixirCycle += 1
             print(f"[PlayerInstance::] Alle Elixir-Karten gekauft, Sperre {hours} h")
+
+    def selectPin(self, pinGlobalID: int, slot: int) -> bool:
+        """Command 507: Pin in einen der 4 Kampf-Plätze legen."""
+        if not 0 <= slot < 4:
+            print(f"[PlayerInstance::] Pin {pinGlobalID}: unbekannter Platz {slot}, ignoriert")
+            return False
+        if self.selectedPins[slot] == pinGlobalID:
+            return False
+        self.selectedPins[slot] = pinGlobalID
+        return True
 
     def equipSkin(self, skinGlobalID: int) -> bool:
         """Command 521: Skin für den zugehörigen Charakter ausrüsten."""

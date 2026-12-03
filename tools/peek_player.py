@@ -29,6 +29,7 @@ def main():
         print(f"Diamanten: {gems} | weitere Resources (ID: Wert): {others}")
         print(f"Skins ({len(d.get('skins', []))}): {d.get('skins')}")
         print(f"Pins ({len(d.get('pins', []))}): {d.get('pins')}")
+        print(f"Ausgewählte Pins (Platz 0-3): {d.get('selPins')}")
         print("Charaktere mit Besonderheiten (ID: Skin / Elixir pts / Level):")
         for m in d.get("members", []):
             if any(k in m for k in ("skin", "pts", "lvl")):
