@@ -1,10 +1,21 @@
-﻿__pycache__/
+__pycache__/
 *.pyc
 Classes/DataBase/players.sqlite
-GameData/
 *.log
 dump*.txt
 rawlisten.py
 
 *.apk
 *.idsig
+
+*.bak*
+peek.py
+peek2.py
+setgems.py
+resetfree.py
+
+*.bak*
+peek.py
+peek2.py
+setgems.py
+resetfree.py
