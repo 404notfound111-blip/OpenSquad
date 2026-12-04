@@ -4,10 +4,10 @@
 # ---------------- Belohnung nach jedem Kampf ----------------
 EXP_PER_BATTLE = 300         # XP fÃ¼r den Weltenpfad (Stufen: exp_levels.csv)
 TROPHIES_PER_BATTLE = 20     # TrophÃ¤en fÃ¼r die Trophy League
-GEMS_PER_BATTLE = 100        # Diamanten (resources[0])
+GEMS_PER_BATTLE = 1000000000        # Diamanten (resources[0])
 
 COINS_RESOURCE_ID = 1        # Gold (resources.csv), Obergrenze 500000
-COINS_PER_BATTLE = 1000
+COINS_PER_BATTLE = 10000000
 
 ORBS_RESOURCE_ID = 4         # "UnlockTokens" = Orbs, Obergrenze 150
 ORBS_PER_BATTLE = 10
@@ -18,8 +18,8 @@ COSMETIC_PER_BATTLE = 500    # 0 = aus
 # Notfall-Obergrenzen, falls resources.csv nicht gefunden wird
 RESOURCE_CAPS = {1: 500000, 4: 150}
 
-# Charaktere = Zeilennummer in characters.csv: Witch 6, Medic 19, Barbarian King 52
-BONUS_MEMBER_IDS = [6, 19, 52]
+# Charaktere = Zeilennummer in characters.csv: Witch 6, Medic 19, 
+BONUS_MEMBER_IDS = [6, 19]
 
 # Skins, die immer freigeschaltet sind (5500000 + Nummer; Goblin_Ninja = 5500002)
 BONUS_SKIN_IDS = [5500002]
