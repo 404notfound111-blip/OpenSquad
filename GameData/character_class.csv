@@ -1,0 +1,8 @@
+"Name","TID","PluralTID","InfoTID","IconAsset","FrameLabel","LineupCount"
+"string","string","string","string","string","string","int"
+"AllRounder","TID_CHAR_CLASS_ALLROUNDER","TID_CHAR_CLASS_ALLROUNDER_PLURAL","TID_CHAR_CLASS_INFO_ALLROUNDER","sc/ui.sc#class_allrounder","allrounder",1
+"Attacker","TID_CHAR_CLASS_ATTACKER","TID_CHAR_CLASS_ATTACKER_PLURAL","TID_CHAR_CLASS_INFO_ATTACKER","sc/ui.sc#class_attacker","attacker",2
+"Defender","TID_CHAR_CLASS_DEFENDER","TID_CHAR_CLASS_DEFENDER_PLURAL","TID_CHAR_CLASS_INFO_DEFENDER","sc/ui.sc#class_defender","defender",1
+"Speedster","TID_CHAR_CLASS_SPEEDSTER","TID_CHAR_CLASS_SPEEDSTER_PLURAL","TID_CHAR_CLASS_INFO_SPEEDSTER","sc/ui.sc#class_speedster","speedster",1
+"SupportEconomy","TID_CHAR_CLASS_SUPPORT_ECONOMY","TID_CHAR_CLASS_SUPPORT_ECONOMY_PLURAL","TID_CHAR_CLASS_INFO_SUPPORT_ECONOMY","sc/ui.sc#class_support_economy","support_economy",1
+"SupportHealer","TID_CHAR_CLASS_SUPPORT_HEALER","TID_CHAR_CLASS_SUPPORT_HEALER_PLURAL","TID_CHAR_CLASS_INFO_SUPPORT_HEALER","sc/ui.sc#class_support_healer","support_healer",1

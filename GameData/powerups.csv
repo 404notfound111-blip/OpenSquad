@@ -1,0 +1,4 @@
+"Name","TID","InfoTID","IconAsset","GraphicsAsset","AbilityName","PickupToSpawn","Z"
+"string","string","string","string","string","string","string","int"
+"SpeedBoot","TID_POWERUP_SPEED_BOOT","TID_POWERUP_SPEED_BOOT_ABILITY","sc/ui.sc#icon_golden_boot","sc/ui.sc#icon_golden_boot","SPEED_BOOT","GoldenBoot",
+"StartReroll","TID_POWERUP_START_REROLL","TID_POWERUP_START_REROLL_ABILITY","sc/ui.sc#reroll_currency","sc/ui.sc#reroll_currency","GET_REROLL","Reroll",

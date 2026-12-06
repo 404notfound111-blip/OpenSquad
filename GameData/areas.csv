@@ -1,0 +1,9 @@
+"Name","IconAsset","Tag","AreaToVineStartSec","AreaToVineEndSec"
+"string","string","string","int","int"
+"Area_FULL","sc/editor.sc#area_indicator_0",,90,195
+"Area10p1","sc/editor.sc#area_indicator_1",,120,180
+"Area10p2","sc/editor.sc#area_indicator_2",,500,600
+"Area10p1pro","sc/editor.sc#area_indicator_1",,90,120
+"Area10p2pro","sc/editor.sc#area_indicator_2",,165,195
+"Area10a","sc/editor.sc#area_indicator_1",,60,120
+"Area4p1","sc/editor.sc#area_indicator_3",,120,180

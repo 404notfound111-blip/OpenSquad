@@ -1,0 +1,6 @@
+"Name","TID","IconAsset","UnlockLeague","PlayersPerTeam","FrameIndex","IntroClip","MapInfoClip","PreBattlePlayClip","BattleDuration","GemPickup","SpawnCharacter","SpawnCharacterCount","SpawnCharacterTime","SpawnCharacterAngle","MinGemsOnSquadDown","SquadKillGivesExp","SquadKillGivesKeys","SquadKillCoinDropPercent","ChestCostPercent","ChestRespawnTimePercent","GlimmerAmountPercent","HasVines","SelectSound"
+"string","string","string","int","int","int","string","string","string","int","string","string","int","int","int","int","boolean","boolean","int","int","int","int","boolean","String"
+"GemHunt","TID_GEM_HUNT","sc/ui.sc#icon_gemhunt",0,1,0,"minigame_banner","gem_hunt_anim","normal",240,"Gems","Single Player Gem Mine",1,0,,3,"true","true",100,100,100,100,"true","Select_Single"
+"GemHuntDuo","TID_MINE_RUSH","sc/ui.sc#icon_minerush",1,2,1,"minerush_banner","mine_rush_anim","duo",240,"GemsTeamMode","Single Player Gem Mine",1,90,0,,,"true",50,100,20,100,,"Select_Duo"
+"Tutorial","TID_GEM_HUNT","sc/ui.sc#icon_gemhunt",0,1,0,"minigame_banner",,,60,"Gems","Tutorial Gem Mine",1,0,,3,"true","true",100,100,100,100,,
+"TrainingGrounds","TID_GEM_HUNT","sc/ui.sc#icon_gemhunt",0,1,0,,,,900,"Gems",,,,,,,,100,100,20,50,,

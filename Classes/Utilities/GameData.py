@@ -161,3 +161,74 @@ def dealValues(dealName: str) -> list:
                     break
             break
     return values
+
+
+# ---- Allgemeiner Zugriff auf beliebige CSV-Dateien in GameData/ ----
+def rows(csvName: str) -> list:
+    """Alle Datenzeilen einer beliebigen CSV in GameData/ (Kopf- und Typzeile übersprungen).
+    Fehlt die Datei, steht eine Zeile im Log und die Liste ist leer."""
+    return _rows(csvName)
+
+
+# ---- Quests (quests.csv, Quest-Nr. = benannte Zeile, globale ID = 6300000 + Nr.) ----
+QUEST_BASE = 6300000
+
+
+def questNumber(value: int) -> int:
+    """Akzeptiert die Zeilennummer (94) oder die globale ID (6300094)."""
+    return value - QUEST_BASE if value >= QUEST_BASE else value
+
+
+def questRow(number: int):
+    number = questNumber(number)
+    for idx, row in namedRows("quests.csv"):
+        if idx == number:
+            return row
+    return None
+
+
+def questReward(number: int):
+    """{"type": RewardType, "amount": int, "target": CompletionCount} oder None."""
+    row = questRow(number)
+    if not row:
+        return None
+    try:
+        amount = int(row.get("RewardAmount") or 0)
+    except ValueError:
+        amount = 0
+    try:
+        target = int(row.get("CompletionCount") or 0)
+    except ValueError:
+        target = 0
+    return {"name": row.get("Name") or "", "type": row.get("RewardType") or "", "amount": amount, "target": target}
+
+
+def questCandidates(ownedCharacterNames: set, excludeNumbers: set, excludeGroups: set) -> list:
+    """[(Nummer, Gewicht, Gruppe)] der Quests, die neu vergeben werden dürfen:
+    keine Special_/Tutorial_-Quests, kein SpecialEvent, kein Charakter-/Klassenzwang
+    für Charaktere, die der Spieler nicht hat, keine Quest einer schon aktiven Gruppe."""
+    result = []
+    for idx, row in namedRows("quests.csv"):
+        name = row.get("Name") or ""
+        if name.startswith(("Special_", "Tutorial_")):
+            continue
+        if (row.get("SpecialEvent") or "").strip().lower() in ("true", "1"):
+            continue
+        if idx in excludeNumbers:
+            continue
+        group = (row.get("ExclusiveGroup") or "").strip()
+        if group and group in excludeGroups:
+            continue
+        for field in ("RequiredCharacter", "TargetCharacter"):
+            need = (row.get(field) or "").strip()
+            if need and need not in ownedCharacterNames:
+                break
+        else:
+            if (row.get("RequiredClass") or "").strip():
+                continue  # Klassen-Zugehörigkeit prüfen wir (noch) nicht
+            try:
+                weight = max(1, int(row.get("Weight") or 1))
+            except ValueError:
+                weight = 1
+            result.append((idx, weight, group))
+    return result

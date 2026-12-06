@@ -1,0 +1,12 @@
+"Name","LifeDuration","Radius","LoopingEffect","OneShotEffect","ScaledEffect","HitEffect","HitSpeed","DPS","HealPerSec","ScaleHealByTargetLevel","AffectEnemies","AffectOwnTroops","PoisonDuration","FreezeUnitTimeMs","FreezeUnitSpeedMultiplier","FreezeAttackSpeedMultiplier","RageUnitTimeMs","RageUnitDamageMultiplier","MinimizeUnitTimeMs","MinimizeUnitDamageMultiplier","Z","DestroyWhenNoGroundBelow","Effect3D"
+"string","int","int","string","string","string","string","int","int","int","boolean","boolean","boolean","int","int","int","int","int","int","int","int","int","boolean","String"
+"BarleyPoison",3000,1500,"Poison_Aggro",,,"Poison_Character",500,50,0,,"TRUE",,200,0,0,,0,0,0,0,,,
+"FreezeSpell",3200,3000,,,,,200,0,0,,"TRUE",,0,500,40,70,0,0,0,0,,,
+"MinimizeSpell",5000,3000,,,,,200,0,0,,"TRUE",,0,0,0,,0,0,500,30,,,
+"HealSpell",8000,3000,"aggro_heal_inner",,,,400,0,80,"TRUE",,"TRUE",0,0,0,,0,0,0,0,,,
+"RageSpell",10000,3000,,,,,400,0,0,,,"TRUE",0,0,0,,500,160,0,0,,,
+"HealingStationHeal",12000,2000,"healingstation_heal",,,,300,0,140,,,"TRUE",0,0,0,,0,0,0,0,,,
+"Minifreeze",500,3000,"icefreeze_area",,,,200,0,0,,"TRUE",,0,200,85,85,0,0,0,0,,,
+"ElixirGolemPoison",5800,1500,,"elixirGolem_poison_area",,"Poison_Character",500,80,0,,"TRUE",,200,0,0,,0,0,0,0,,,
+"IceCubeSpell",240000,3000,"gale_blizzard",,,,300,25,0,,"TRUE",,0,500,85,85,0,0,0,0,,,"area_freeze"
+"ElixirGolemPoisonSmall",1700,700,,"elixirGolem_poison_area_small",,"Poison_Character",500,80,0,,"TRUE",,200,0,0,,0,0,0,0,,,

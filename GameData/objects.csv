@@ -1,0 +1,10 @@
+"Name","GraphicsAsset","CarryZ","AnimationSet","SpawnEffect","Z","DestroyWhenNoGroundBelow"
+"String","String","int","String","String","int","boolean"
+"aggro","sc3d/aggro.glb",,,,,
+"aggro_attack","sc3d/aggro_attack.glb",,,,,
+"CitadelSpikes","sc3d/citadel_spiky_tiles_rig.glb",,"Citadel Spikes",,,
+"CommonChest","sc3d/gemchest_common.glb",,"Gacha Chest Common",,,
+"RareChest","sc3d/gemchest_rare.glb",,"Gacha Chest Rare",,,
+"EpicChest","sc3d/gemchest_epic.glb",,"Gacha Chest Epic",,,
+"char_preview_shadow","sc3d/char_preview_shadow.glb",,,,,
+"MinerMoundDigged","sc3d/miner_mound_off.glb",,,,,

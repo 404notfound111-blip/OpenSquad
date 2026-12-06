@@ -1,0 +1,7 @@
+"Name","Resource","Amount","Weight"
+"string","string","int","int"
+"Gold1","Gold",10,50
+"Gold2","Gold",15,20
+"Gold3","Gold",20,10
+"Diamonds1","Diamonds",1,5
+"Diamonds2","Diamonds",2,1

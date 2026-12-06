@@ -1,0 +1,20 @@
+"Name","TID","IconLocked","IconAsset","Collectable","CollectedForCharacter","Ability","Level1","Level2","Level3","AffectCharacterOverride","ItemCharacter","Percent","AddOnSpecialTID","ReduceOnSpecialTID","NoEffectOnSpecialTID","RoadShowRawItemValue"
+"string","string","string","string","boolean","string","string","int","int","int","string","string","boolean","boolean","boolean","boolean","boolean"
+"Barbarian_item","TID_BARBARIAN_ITEM","sc/character_items.sc#barbarian_item_locked","sc/character_items.sc#barbarian_item","true","Barbarian","ELITE_BARBARIAN_HP_UP",115,130,145,,,"true",,,,
+"Goblin_item","TID_GOBLIN_ITEM","sc/character_items.sc#goblin_item_locked","sc/character_items.sc#goblin_item","true","Goblin","SUPER_GET_GOLD_FROM_KILLS",4,5,6,,,,,,"TRUE",
+"Greg_item","TID_GREG_ITEM","sc/character_items.sc#greg_item_locked","sc/character_items.sc#greg_item","true","Greg","EXTRA_LOOT_FROM_TREE",120,140,160,,,"true",,,,
+"Colt_item","TID_COLT_ITEM","sc/character_items.sc#colt_item_locked","sc/character_items.sc#colt_item","true","Colt","BOOST_DPS_AFTER_SUPER",115,130,145,,,"true",,,,
+"ElPrimo_item","TID_EL_PRIMO_ITEM","sc/character_items.sc#primo_item_locked","sc/character_items.sc#primo_item","true","ElPrimo","HEAL_AFTER_SUPER",10,20,30,,,,,,,
+"Shelly_item","TID_SHELLY_ITEM","sc/character_items.sc#shelly_item_locked","sc/character_items.sc#shelly_item","true","Shelly","EXTRA_POWER_TO_SPECIAL",115,130,145,,,"true",,,,
+"Witch_item","TID_WITCH_ITEM","sc/character_items.sc#witch_item_locked","sc/character_items.sc#witch_item","true","Witch","SUMMON_HP_AND_DMG_UP",115,130,145,"WitchSkeleton",,"true",,,,
+"Chicken_item","TID_CHICKEN_ITEM","sc/character_items.sc#chicken_item_locked","sc/character_items.sc#chicken_item","true","Chicken","EXTRA_RUN_DURATION",115,130,145,,,"true","true",,,"true"
+"Heavy_item","TID_HEAVY_ITEM","sc/character_items.sc#heavy_item_locked","sc/character_items.sc#heavy_item","true","Heavy","RANGED_BOOST_HP",110,120,130,,,"true",,,"TRUE",
+"Nita_item","TID_NITA_ITEM","sc/character_items.sc#nita_item_locked","sc/character_items.sc#nita_item","true","Nita","SUMMON_DAMAGE_UP",115,130,145,"Bear",,"true",,,,
+"Medic_item","TID_MEDIC_ITEM","sc/character_items.sc#medic_item_locked","sc/character_items.sc#medic_item","true","Medic","HEAL_SPEED_UP",110,120,130,,,"true",,,,
+"BattleHealer_item","TID_BATTLE_HEALER_ITEM","sc/character_items.sc#battleHealer_item_locked","sc/character_items.sc#battleHealer_item","true","BattleHealer","EXTRA_HP_AMOUNT",200,450,800,,,,"true",,,"true"
+"Dynamike_item","TID_DYNAMIKE_ITEM","sc/character_items.sc#dynamike_item_locked","sc/character_items.sc#dynamike_item","false","Dynamike","DMG_UP",110,120,130,,,"true",,,,
+"Max_item","TID_MAX_ITEM","sc/character_items.sc#max_item_locked","sc/character_items.sc#max_item","true","Max","MORE_DAMAGE_WHEN_ON_SUPER",115,130,145,,,"true",,,"TRUE",
+"Bo_item","TID_BO_ITEM","sc/character_items.sc#bo_item_locked","sc/character_items.sc#bo_item","true","Bo","MORE_DAMAGE_TO_NPC",115,130,145,,,"true",,,,
+"Hog Rider_item","TID_HOG_RIDER_ITEM","sc/character_items.sc#hogRider_item_locked","sc/character_items.sc#hogRider_item","true","Hog Rider","SUPER_ABILITY_UNLOCKS_AND_DMG_UP",100,120,140,,,"true","true",,,
+"Barbarian King_item","TID_BARBARIAN_KING_ITEM","sc/character_items.sc#barbarianKing_item_locked","sc/character_items.sc#barbarianKing_item","true","Barbarian King","MELEE_BOOST_HP",110,120,130,,,"true",,,"TRUE",
+"Bea_item","TID_BEA_ITEM","sc/character_items.sc#bea_item_locked","sc/character_items.sc#bea_item","false","Bea","ATTACHED_PROJECTILE_DAMAGE_UP",120,140,160,,,"true",,,,

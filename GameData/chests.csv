@@ -1,0 +1,14 @@
+"Name","TID","GraphicsAsset","AnimationSet","IconAsset","SpawnEffect","PickupEffect","FirstSpawnSec","SpawnIntervalSec","LastMinuteSpawnIntervalSec","Slot1Rarities","Slot1RarityWeights","Slot2Rarities","Slot2RarityWeights","Slot3Rarities","Slot3RarityWeights","Z","DestroyWhenNoGroundBelow","RotateAutomatically","ForcedSpell","Scale","HealAmount"
+"string","string","string","string","string","String","String","int","int","int","string","int","string","int","string","int","int","boolean","boolean","string","int","int"
+"Common","TID_CHEST_COMMON","sc3d/chest_common_rig.glb","Chest Common","sc/editor.sc#icon_chest_ingame_common","normal_chest_box_spawn","normal_chest_box_open",0,30,15,"Common",1,"Common",22,"Common",22,,,"false",,100,
+,,,,,"normal_chest_box_spawn","normal_chest_box_open",,,,"Rare",0,"Rare",6,"Rare",6,,,,,,
+,,,,,"normal_chest_box_spawn","normal_chest_box_open",,,,"Epic",0,"Epic",2,"Epic",2,,,,,,
+"Rare","TID_CHEST_RARE","sc3d/chest_rare_rig.glb","Chest Rare","sc/editor.sc#icon_chest_ingame_rare","normal_chest_box_spawn","normal_chest_box_open",0,30,15,"Common",0,"Common",18,"Common",18,,,"false",,100,
+,,,,,"normal_chest_box_spawn","normal_chest_box_open",,,,"Rare",1,"Rare",9,"Rare",9,,,,,,
+,,,,,"normal_chest_box_spawn","normal_chest_box_open",,,,"Epic",0,"Epic",3,"Epic",3,,,,,,
+"Epic","TID_CHEST_EPIC","sc3d/chest_epic_rig.glb","Chest Epic","sc/editor.sc#icon_chest_ingame_epic","rare_chest_box_spawn","rare_chest_box_open",0,30,15,"Common",0,"Common",0,"Common",14,,,"false",,100,
+,,,,,"rare_chest_box_spawn","rare_chest_box_open",,,,"Rare",0,"Rare",1,"Rare",12,,,,,,
+,,,,,"rare_chest_box_spawn","rare_chest_box_open",,,,"Epic",1,"Epic",0,"Epic",4,,,,,,
+"GroupDeath","TID_CHEST_EPIC","sc3d/chest_epic_rig.glb","Chest Epic","sc/editor.sc#icon_chest_ingame_epic","rare_chest_box_spawn",,,,,,,,,,,,,,,100,
+,,,,,"rare_chest_box_spawn",,,,,,,,,,,,,,,,
+,,,,,"rare_chest_box_spawn",,,,,,,,,,,,,,,,

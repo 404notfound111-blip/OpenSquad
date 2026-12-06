@@ -1,0 +1,11 @@
+"Name","Resource","Chest","Amount","IconAsset","Targets","UseSequence","AddToList"
+"string","string","string","int","string","int","boolean","boolean"
+"UnlockTokens","UnlockTokens",,5,"sc/ui.sc#icon_character_token",,,"true"
+"GoldPile","Gold",,2500,"sc/ui.sc#icon_shop_coin",,,"true"
+"GreenLeagueElixir","PowerTokens",,10,"sc/ui.sc#icon_powerpoints",1,"true","true"
+"Elixir2_2T","PowerTokens",,50,"sc/ui.sc#icon_powerpoints",2,"true",
+"Elixir2_1T","PowerTokens",,50,"sc/ui.sc#icon_powerpoints",1,"true",
+"Elixir3_3T","PowerTokens",,150,"sc/ui.sc#icon_powerpoints",3,"true",
+"Elixir3_2T","PowerTokens",,150,"sc/ui.sc#icon_powerpoints",2,"true",
+"Elixir3_1T","PowerTokens",,150,"sc/ui.sc#icon_powerpoints",1,"true",
+"DesertLeagueElixir","PowerTokens",,25,"sc/ui.sc#icon_powerpoints",1,"true","true"

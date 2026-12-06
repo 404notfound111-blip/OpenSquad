@@ -310,12 +310,65 @@ class PlayerInstance:
         return True
 
     def finishQuest(self, questID: int) -> bool:
-        """Command 540: Quest abgeschlossen, kommt nicht wieder."""
-        before = len(self.quests)
-        self.quests = [q for q in self.quests if q.get("id") != questID]
-        if questID not in self.doneQuests:
-            self.doneQuests.append(questID)
-        return len(self.quests) != before or questID in self.doneQuests
+        """Command 540: Quest abgeschlossen. Bucht die Belohnung aus quests.csv und
+        lässt neue Quests nachrücken (RewardConfig.QUEST_COUNT, 0 = keine neuen)."""
+        from Classes.Utilities import GameData
+        number = GameData.questNumber(questID)   # Zeilennummer, egal ob 94 oder 6300094 ankommt
+        if number in self.doneQuests:
+            return False
+        self.quests = [q for q in self.quests if q.get("id") != number]
+        self.doneQuests.append(number)
+        self._questReward(number)
+        self._refillQuests()
+        return True
+
+    def _questReward(self, number: int):
+        from Classes.Utilities import GameData
+        try:
+            reward = GameData.questReward(number)
+            if not reward or reward["amount"] <= 0:
+                print(f"[PlayerInstance::] Quest {number}: keine Belohnung in quests.csv")
+                return
+            kind, amount = reward["type"], reward["amount"]
+            if kind == "AvatarExp":
+                self.addExp(amount)
+            elif kind in ("Gems", "Gem", "Diamonds"):
+                self.addResource(0, amount)
+            else:
+                rid = GameData.resourceIdByName(kind)
+                if rid is None:
+                    print(f"[PlayerInstance::] Quest {number} ({reward['name']}): unbekannter Belohnungstyp '{kind}', nichts gebucht")
+                    return
+                self.addResource(rid, amount)
+            print(f"[PlayerInstance::] Quest {number} ({reward['name']}): {amount} {kind} gebucht")
+        except Exception as e:  # eine kaputte Quest darf den Server nicht stoppen
+            print(f"[PlayerInstance::] Quest {number}: Belohnung fehlgeschlagen: {e}")
+
+    def _refillQuests(self):
+        """Füllt self.quests bis QUEST_COUNT mit neuen Quests (nach Gewicht, keine doppelte ExclusiveGroup)."""
+        from Classes.Utilities import GameData, RewardConfig as R
+        import random
+        try:
+            want = int(getattr(R, "QUEST_COUNT", 3))
+            owned = {GameData.characterNameById(m.get("id")) for m in self.members}
+            owned.discard(None)
+            while len(self.quests) < want:
+                active = {q.get("id") for q in self.quests}
+                groups = set()
+                for q in self.quests:
+                    row = GameData.questRow(q.get("id"))
+                    g = (row.get("ExclusiveGroup") or "").strip() if row else ""
+                    if g:
+                        groups.add(g)
+                candidates = GameData.questCandidates(owned, active | set(self.doneQuests), groups)
+                if not candidates:
+                    print("[PlayerInstance::] Keine passende neue Quest gefunden")
+                    break
+                number = random.choices([c[0] for c in candidates], weights=[c[1] for c in candidates])[0]
+                self.quests.append({"id": number, "progress": 0})
+                print(f"[PlayerInstance::] Neue Quest {number}")
+        except Exception as e:
+            print(f"[PlayerInstance::] Neue Quests fehlgeschlagen: {e}")
 
     # ---- Belohnungen ----
     def ensureBonusMembers(self):

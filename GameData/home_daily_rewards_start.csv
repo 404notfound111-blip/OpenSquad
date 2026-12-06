@@ -1,0 +1,13 @@
+"Name","Resource","Amount","Targets"
+"String","String","int","int"
+"StartChest1","Diamonds",20,
+,"PowerTokens",30,3
+,"Cosmetic",1000,
+"StartChest2","PowerTokens",50,2
+,"Gold",500,
+"StartChest3","RerollTokens",3,
+,"Cosmetic",1000,
+"StartChest4","Cosmetic",500,
+,"Diamonds",10,
+"StartChest5","Gold",200,
+,"RerollTokens",2,

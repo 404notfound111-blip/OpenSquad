@@ -1,0 +1,12 @@
+"Name","UnlockLeague","Rarity","Cost","CostResource","IconAsset","GraphicsAsset","TID","InfoTID","Type","Value1","Value2","Value3","Value4","SummonedCharacter","DurationMS","UseEffect","UseEffect2","LoopingEffectCharacter","LoopingEffect","HitEffect","AreaEffectObject","AreaFollowGroup","Z","DestroyWhenNoGroundBelow","Effect3D"
+"string","int","int","int","string","string","string","string","string","string","int","int","int","int","string","int","string","string","string","string","string","string","boolean","int","boolean","string"
+"Heal",1,0,20,"Gold","sc/ui_ingame.sc#heal_spell2","sc/ui_ingame.sc#heal_spell2","TID_HEAL_SPELL","TID_HEAL_SPELL_DESC","HEAL",150,0,0,0,,8000,"Trigger_Spell_Heal",,,,,"HealSpell","TRUE",,,
+"Haste",,0,20,"Gold","sc/ui_ingame.sc#stunspirit_spell2","sc/ui_ingame.sc#stunspirit_spell2","TID_HASTE_SPELL","TID_HASTE_SPELL_DESC","HASTE",300,0,0,0,,8000,,,,,,,,,,
+"Rage",1,0,20,"Gold","sc/ui_ingame.sc#rage_spell2","sc/ui_ingame.sc#rage_spell2","TID_RAGE_SPELL","TID_RAGE_SPELL_DESC","RAGE",60,0,0,0,,10000,"Trigger_Spell_Rage",,,,,"RageSpell","TRUE",,,
+"Bear",,0,20,"Gold","sc/ui_ingame.sc#stunspirit_spell2","sc/ui_ingame.sc#stunspirit_spell2","TID_BEAR_SPELL","TID_BEAR_SPELL_DESC","SUMMON",1,0,0,0,"Bear",0,,,,,,,,,,
+"Cannon",2,0,20,"Gold","sc/ui_ingame.sc#cannon_spell2","sc/ui_ingame.sc#cannon_spell2","TID_CANNON_SPELL","TID_CANNON_SPELL_DESC","SUMMON",1,0,1,0,"Cannon",0,,,,,,,,,,
+"Lightning",3,0,20,"Gold","sc/ui_ingame.sc#lightning_spell2","sc/ui_ingame.sc#lightning_spell2","TID_LIGHTNING_SPELL","TID_LIGHTNING_SPELL_DESC","HIT",3,250,3000,350,,600,"Trigger_Spell_Lightning_B",,,,"Lightning",,,,,"area_lightning"
+"Freeze",1,0,20,"Gold","sc/ui_ingame.sc#freeze_spell2","sc/ui_ingame.sc#freeze_spell2","TID_FREEZE_SPELL","TID_FREEZE_SPELL_DESC","AREA_EFFECT",0,0,0,0,,0,"Trigger_Spell_Freeze",,"freeze_character","spell_freeze_loop",,"FreezeSpell",,,,"area_freeze"
+"Minimize",4,0,20,"Gold","sc/ui_ingame.sc#mini_spell","sc/ui_ingame.sc#mini_spell","TID_MINIMIZE_SPELL","TID_MINIMIZE_SPELL_DESC","HIT",0,0,0,0,,0,"Trigger_Spell_Minimize_C",,,,,"MinimizeSpell",,,,
+"HealStationHeal",,0,20,"Gold","sc/ui_ingame.sc#heal_spell2","sc/ui_ingame.sc#heal_spell2","TID_HEAL_SPELL","TID_HEAL_SPELL_DESC","HEAL",6,0,0,0,,8000,,,,,,"HealSpell","TRUE",,,"area_heal"
+"Bomb",1,0,20,"Gold","sc/ui_ingame.sc#bomb_spell","sc/ui_ingame.sc#bomb_spell","TID_BOMB_SPELL","TID_BOMB_SPELL_DESC","SUMMON",1,0,0,0,"SpellBigBomb",0,,,,,,,,,,

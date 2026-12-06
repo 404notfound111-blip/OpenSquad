@@ -1,0 +1,21 @@
+"Name","Disabled","WaitTimeMS","PreCondition","EndCondition","EndConditionNumber","StartingTutorial","PreventPlayTID","PreventsPlay","Dependency","TutorialText","TextMaxTimeMs","MoveIndicator","EnemyAroundText","BlockInput","Combat","ShowChest","BlinkJoystick","RemoveObject","RemoveFX","RemoveSFX","Arrow","ArrowDown","ArrowTarget"
+"String","boolean","int","String","String","int","boolean","String","boolean","String","String","int","String","String","boolean","boolean","boolean","boolean","String","String","String","String","String","String"
+"Move",,,"HIDE_INTRO","MOVE",2,"TRUE",,,,"TID_TUT_MOVE",,"MOVE",,,"true",,"true",,,,,,
+"Attack",,,,"ATTACK",1,"TRUE",,,"Move","TID_TUT_ATTACK",,"ATTACK",,,"true",,,,,,,,
+"AttackComplete",,,,"COLLECT_COIN",3,"TRUE",,,"Attack","TID_TUT_ATTACK_COMPLETE",,,,,"true",,,"Grassland  Blocker Center 1","dynamike_Explosion","Bridge_Break",,,
+"Chest",,,,"OPEN_CHEST",1,"TRUE",,,"AttackComplete","TID_TUT_CHEST",,,,,"true","true",,"Grassland  Blocker Center 2","dynamike_Explosion","Bridge_Break",,,
+"Attack2",,,,"ATTACK2",4,"TRUE",,,"Chest","TID_TUT_ATTACK2",6000,"ATTACK",,,"true",,,,,,,,
+"Attack2Complete",,,,"COLLECT_COIN",5,"TRUE",,,"Attack2","TID_TUT_ATTACK2_COMPLETE",,,,,"true",,,,,,,,
+"Chest2",,,,"OPEN_CHEST",2,"TRUE",,,"Attack2Complete","TID_TUT_CHEST2",,,,,"true","true",,"Grassland  Blocker Center 3","dynamike_Explosion","Bridge_Break",,,
+"ChopTree",,,,"CHOP_TREE",1,"TRUE",,,"Chest2","TID_TUT_CHOP_TREE",,"ATTACK",,,"true",,,,,,,,
+"ChopTreeComplete",,,,"COLLECT_COIN",3,"TRUE",,,"ChopTree","TID_TUT_CHOP_TREE_COMPLETE",,,,,"true",,,"Grassland  Blocker Center 4","dynamike_Explosion","Bridge_Break",,,
+"AttackIntro",,,,"BRIDGE_COLLAPSED",,"TRUE",,,"ChopTreeComplete","TID_TUT_BRIDGE_COLLAPSE",,,,,"true",,,,,,,,
+"AttackLootGiven",,,"NEVER_AUTO_START","NEVER_AUTO_END",,,"TID_CANT_PLAY_TUTORIAL_NOT_DONE",,,,,,,,,,,,,,,,
+"OpenChest","true",2500,"MENU_CHEST_AVAILABLE","MENU_OPEN_CHEST",,,"TID_CANT_PLAY_TUTORIAL_NOT_DONE",,,,,,,,,,,,,,"sc/tutorial.sc#tutorial_arrow","sc/tutorial.sc#tutorial_arrow_bottom","CHEST"
+"Play",,2500,"NAME_GIVEN","MENU_PLAY_PRESSED",,,,,,,,,,,,,,,,,"sc/tutorial.sc#tutorial_arrow","sc/tutorial.sc#tutorial_arrow_bottom","PLAY"
+"CompleteBotMatch",,,,"COMPLETE_BOT_MATCH",,,,,,,,,,,,,,,,,,,
+"ClaimQuestReward",,,"QUEST_CLAIMABLE","QUEST_CLAIMED",,,,,"CompleteBotMatch",,,,,,,,,,,,"sc/tutorial.sc#tutorial_arrow","sc/tutorial.sc#tutorial_arrow_bottom","QUEST_CLAIM"
+"ClaimExpRoad",,,"EXP_ROAD_CLAIMABLE","EXP_ROAD_CLAIMED",,,,,"ClaimQuestReward",,,,,,,,,,,,"sc/tutorial.sc#tutorial_arrow","sc/tutorial.sc#tutorial_arrow_bottom","EXP_CLAIM"
+"UnlockCharacter",,,,"CHAR_UNLOCKED",,,,,"ClaimExpRoad","TID_TUT_UNLOCK_CHARACTER",,,,,,,,,,,"sc/tutorial.sc#tutorial_arrow","sc/tutorial.sc#tutorial_arrow_bottom","UNLOCK_CHAR"
+"ClaimExpRoad2",,,"EXP_ROAD_CLAIMABLE","EXP_ROAD_CLAIMED",,,,,"UnlockCharacter",,,,,,,,,,,,"sc/tutorial.sc#tutorial_arrow","sc/tutorial.sc#tutorial_arrow_bottom","EXP_CLAIM"
+"UpgradeCharacter",,,,"CHAR_UPGRADED",,,,,"ClaimExpRoad2","TID_TUT_UPGRADE_CHARACTER",,,,,,,,,,,"sc/tutorial.sc#tutorial_arrow","sc/tutorial.sc#tutorial_arrow_bottom","UPGRADE_CHAR"

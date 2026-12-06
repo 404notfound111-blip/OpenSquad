@@ -1,0 +1,79 @@
+Name,GraphicsAsset,CarryZ,AnimationSet,SpawnEffect,Z,DestroyWhenNoGroundBelow
+String,String,int,String,String,int,boolean
+Tombstone Char 1,sc3d/tombstone_character_1.glb,,,,,true
+Tombstone Char 2,sc3d/tombstone_character_2.glb,,,,,true
+Tombstone Char 3,sc3d/tombstone_character_3.glb,,,,,true
+Tombstone Squad 1,sc3d/tombstone_squad_1.glb,,,,,true
+Tombstone Squad 2,sc3d/tombstone_squad_2.glb,,,,,true
+,,,,,,
+Grassland Tombstone Char 1,sc3d/grassland_tombstone_character_1.glb,,,,,true
+Grassland Tombstone Char 2,sc3d/grassland_tombstone_character_2.glb,,,,,true
+Grassland Tombstone Char 3,sc3d/grassland_tombstone_character_3.glb,,,,,true
+Grassland Tombstone Squad 1,sc3d/grassland_tombstone_squad_1.glb,,,,,true
+,,,,,,
+Citadel Tombstone Char 1,sc3d/citadel_tombstone_character_1.glb,,,,,true
+Citadel Tombstone Char 2,sc3d/citadel_tombstone_character_2.glb,,,,,true
+Citadel Tombstone Char 3,sc3d/citadel_tombstone_character_3.glb,,,,,true
+Citadel Tombstone Squad 1,sc3d/citadel_tombstone_squad_1.glb,,,,,true
+,,,,,,
+Desert Tombstone Char 1,sc3d/desert_tombstone_character_1.glb,,,,,true
+Desert Tombstone Char 2,sc3d/desert_tombstone_character_2.glb,,,,,true
+Desert Tombstone Char 3,sc3d/desert_tombstone_character_3.glb,,,,,true
+Desert Tombstone Char 4,sc3d/desert_tombstone_character_4.glb,,,,,true
+Desert Tombstone Char 5,sc3d/desert_tombstone_character_5.glb,,,,,true
+Desert Tombstone Char 6,sc3d/desert_tombstone_character_6.glb,,,,,true
+Desert Tombstone Squad 1,sc3d/desert_tombstone_squad_1.glb,,,,,true
+Desert Tombstone Squad 2,sc3d/desert_tombstone_squad_2.glb,,,,,true
+,,,,,,
+Lava Tombstone Char 1,sc3d/lava_tombstone_character_1.glb,,,,,true
+Lava Tombstone Char 2,sc3d/lava_tombstone_character_2.glb,,,,,true
+Lava Tombstone Char 3,sc3d/lava_tombstone_character_3.glb,,,,,true
+Lava Tombstone Squad 1,sc3d/lava_tombstone_squad_1.glb,,,,,true
+,,,,,,
+Beach Tombstone Char 1,sc3d/beach_tombstone_character_1.glb,,,,,true
+Beach Tombstone Char 2,sc3d/beach_tombstone_character_2.glb,,,,,true
+Beach Tombstone Char 3,sc3d/beach_tombstone_character_3.glb,,,,,true
+Beach Tombstone Char 4,sc3d/beach_tombstone_character_4.glb,,,,,true
+Beach Tombstone Char 5,sc3d/beach_tombstone_character_5.glb,,,,,true
+Beach Tombstone Char 6,sc3d/beach_tombstone_character_6.glb,,,,,true
+Beach Tombstone Squad 1,sc3d/beach_tombstone_squad_1.glb,,,,,true
+Beach Tombstone Squad 2,sc3d/beach_tombstone_squad_2.glb,,,,,true
+,,,,,,
+Farm Tombstone Char 1,sc3d/farm_tombstone_character_1.glb,,,,,true
+Farm Tombstone Char 2,sc3d/farm_tombstone_character_2.glb,,,,,true
+Farm Tombstone Char 3,sc3d/farm_tombstone_character_3.glb,,,,,true
+Farm Tombstone Char 4,sc3d/farm_tombstone_character_4.glb,,,,,true
+Farm Tombstone Char 5,sc3d/farm_tombstone_character_5.glb,,,,,true
+Farm Tombstone Char 6,sc3d/farm_tombstone_character_6.glb,,,,,true
+Farm Tombstone Squad 1,sc3d/farm_tombstone_squad_1.glb,,,,,true
+Farm Tombstone Squad 2,sc3d/farm_tombstone_squad_2.glb,,,,,true
+,,,,,,
+SnowPeak Tombstone Char 1,sc3d/snowpeak_tombstone_character_1.glb,,,,,true
+SnowPeak Tombstone Char 2,sc3d/snowpeak_tombstone_character_2.glb,,,,,true
+SnowPeak Tombstone Char 3,sc3d/snowpeak_tombstone_character_3.glb,,,,,true
+SnowPeak Tombstone Squad 1,sc3d/snowpeak_tombstone_squad_1.glb,,,,,true
+,,,,,,
+Mine Tombstone Char 1,sc3d/mine_tombstone_character_1.glb,,,,,true
+Mine Tombstone Char 2,sc3d/mine_tombstone_character_2.glb,,,,,true
+Mine Tombstone Char 3,sc3d/mine_tombstone_character_3.glb,,,,,true
+Mine Tombstone Squad 1,sc3d/mine_tombstone_squad_1.glb,,,,,true
+,,,,,,
+Arcade Tombstone Char 1,sc3d/arcade_tombstone_character_1.glb,,,,,true
+Arcade Tombstone Char 2,sc3d/arcade_tombstone_character_2.glb,,,,,true
+Arcade Tombstone Char 3,sc3d/arcade_tombstone_character_3.glb,,,,,true
+Arcade Tombstone Squad 1,sc3d/arcade_tombstone_squad_1.glb,,,,,true
+,,,,,,
+Arcade Tombstone Char 4,sc3d/arcade_tombstone_character_4.glb,,,,,true
+Arcade Tombstone Char 5,sc3d/arcade_tombstone_character_5.glb,,,,,true
+Arcade Tombstone Char 6,sc3d/arcade_tombstone_character_6.glb,,,,,true
+Arcade Tombstone Squad 2,sc3d/arcade_tombstone_squad_2.glb,,,,,true
+,,,,,,
+Arcade Tombstone Char 7,sc3d/arcade_tombstone_character_7.glb,,,,,true
+Arcade Tombstone Char 8,sc3d/arcade_tombstone_character_8.glb,,,,,true
+Arcade Tombstone Char 9,sc3d/arcade_tombstone_character_9.glb,,,,,true
+Arcade Tombstone Squad 3,sc3d/arcade_tombstone_squad_3.glb,,,,,true
+,,,,,,
+Jungle Tombstone Char 1,sc3d/jungle_tombstone_character_1.glb,,,,,true
+Jungle Tombstone Char 2,sc3d/jungle_tombstone_character_2.glb,,,,,true
+Jungle Tombstone Char 3,sc3d/jungle_tombstone_character_3.glb,,,,,true
+Jungle Tombstone Squad 1,sc3d/jungle_tombstone_squad_1.glb,,,,,true

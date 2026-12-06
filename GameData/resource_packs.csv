@@ -1,0 +1,8 @@
+"Name","TID","Resource","Amount","IconAsset"
+"String","String","String","int","string"
+"Gold1","TID_GOLD_PACK_1","Gold",10000,"sc/ui.sc#icon_shop_coin1"
+"Gold2","TID_GOLD_PACK_2","Gold",21250,"sc/ui.sc#icon_shop_coin2"
+"Gold3","TID_GOLD_PACK_3","Gold",55000,"sc/ui.sc#icon_shop_coin3"
+"Gold4","TID_GOLD_PACK_4","Gold",100000,"sc/ui.sc#icon_shop_coin4"
+"Cosmetic1","TID_COSMETIC_PACK_1","Cosmetic",1000,"sc/ui.sc#icon_shop_cosmetic1"
+"Cosmetic2","TID_COSMETIC_PACK_2","Cosmetic",10000,"sc/ui.sc#icon_shop_cosmetic2"

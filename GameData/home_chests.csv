@@ -1,0 +1,19 @@
+Name,TID,BaseChest,League,TutorialChest,GraphicsAsset,OpenChestGraphicsAsset,AnimationSet,IconAsset,ShopAsset,OpenTimeSeconds,Cost,CostResource,MinPowerPoints,MaxPowerPoints,GuaranteedCharacterRarity,GuaranteedCharacter,GuaranteedSpell,GuaranteedResources,GuaranteedResourceMin,GuaranteedResourceMax,RandomResources,RandomResourceChances100,RandomResourceMin,RandomResourceMax,Items,ItemWeights,Characters,CharacterWeights,SpellsMin,SpellsMax,SpellStacksMin,SpellStacksMax,EmotesMin,EmotesMax
+string,string,string,string,boolean,string,string,string,string,string,int,int,string,int,int,string,string,string,string,int,int,string,int,int,int,string,int,string,int,int,int,int,int,int,int
+EmoteChest,TID_EMOTE_PACK,,,,sc/ui.sc#emote_pack,sc3d/emoji_box_rig.glb,Chest Emote,sc/character_icons.sc#icon_chest_epic,sc/ui.sc#emote_pack,,,,0,0,,,,,,,,,,,,,,,,,,,3,3
+GachaChestCommon,TID_COMMON_CHEST,,,,sc/ui.sc#chest_common,sc3d/gemchest_common.glb,Gacha Chest Common,sc/character_icons.sc#icon_chest_common,sc/ui.sc#chest_common,10,10,Diamonds,5,15,,,,Gold,20,70,RerollTokens,5,1,3,,20,,20,1,4,3,5,,
+,,,,,,,,,,,,,,,,,,,,,PowerTokens,20,10,27,,10,,10,,,,,,
+GachaChestRare,TID_RARE_CHEST,,,,sc/ui.sc#chest_rare,sc3d/gemchest_rare.glb,Gacha Chest Rare,sc/character_icons.sc#icon_chest_rare,sc/ui.sc#chest_rare,10,30,Diamonds,10,20,,,,Gold,50,100,UnlockTokens,10,10,20,,,,,5,10,3,5,,
+,,,,,,,,,,,,,,,,,,,,,PowerTokens,30,10,27,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,RerollTokens,15,5,11,,,,,,,,,,
+GachaChestEpic,TID_EPIC_CHEST,,,,sc/ui.sc#chest_epic,sc3d/gemchest_epic.glb,Gacha Chest Epic,sc/character_icons.sc#icon_chest_epic,sc/ui.sc#chest_epic,10,50,Diamonds,15,50,epic,,,Gold,60,150,UnlockTokens,20,15,30,,,,,10,15,3,5,,
+,,,,,,,,,,,,,,,,,,,,,PowerTokens,50,25,40,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,RerollTokens,20,7,15,,,,,,,,,,
+GachaChestDiamond,TID_DIAMOND_CHEST,,,,sc/ui.sc#chest_diamond,sc3d/diamondchest_rig.glb,Gacha Chest Diamond,sc/character_icons.sc#icon_chest_diamond,sc/ui.sc#chest_diamond,10,100,Diamonds,50,100,epic,,,Gold,60,150,UnlockTokens,30,20,45,,,,,15,20,3,5,,
+,,,,,,,,,,,,,,,,,,Diamonds,20,60,PowerTokens,60,30,50,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,RerollTokens,35,10,20,,,,,,,,,,
+DailyChest,,GachaChestCommon,,,sc/ui.sc#chest_daily_deals,sc3d/daily_chest_rig.glb,Gacha Chest Common,sc/character_icons.sc#icon_chest_common,sc/ui.sc#chest_daily_deals,5,,,5,15,,,,Gold,20,70,RerollTokens,5,1,1,,20,,20,1,1,3,5,,
+,,,,,,,,,,,,,,,,,,,,,PowerTokens,20,10,15,,10,,10,,,,,,
+TutorialChest,,,,TRUE,sc/ui.sc#chest_common,sc3d/gemchest_common.glb,Gacha Chest Common,sc/character_icons.sc#icon_chest_common,sc/ui.sc#chest_common,10,,,10,26,,Colt,Haste,Gold,5,10,UnlockTokens,100,10,20,,,Barbarian,20,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,Greg,10,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
