@@ -265,8 +265,11 @@ def buildOffers(player, fallback: dict) -> dict:
                 offer["character"] = cid
             offers.append((elixirCategories[n % len(elixirCategories)], offer))
 
-        for idx, row in _pickSkins(player, rng, exclSkins):
+        pickedSkins = _pickSkins(player, rng, exclSkins)
+        for idx, row in pickedSkins:
             offers.append((categoryMap["skin"], _skinOffer(0, idx)))
+        print("[ShopGenerator::] Skins im Shop (Nr., Zeitraum %d): %s" % (
+            int(time.time() // (R.SHOP_REFRESH_HOURS * 3600)), [idx for idx, _ in pickedSkins]))
 
         tps = float(getattr(R, "SHOP_TICKS_PER_SECOND", 20))          # Einheit des Timers (wird getestet)
         if locked:
