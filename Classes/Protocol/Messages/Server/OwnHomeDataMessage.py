@@ -111,7 +111,7 @@ class OwnHomeDataMessage(PiranhaMessage):
 
         # Ausgewählte Pins (Kampf-Plätze). Das Format ist noch ungetestet, deshalb nur mit SEND_SELECTED_PINS = True in RewardConfig.py
         from Classes.Utilities import RewardConfig as R
-        selected = [p for p in getattr(player, "selectedPins", []) if p] if getattr(R, "SEND_SELECTED_PINS", False) else []
+        selected = [p for p in getattr(player, "selectedPins", []) if p] if getattr(R, "SEND_SELECTED_PINS", True) else []
         if reflected.reflectArray(1 if selected else 0, "selEmos") != 0:
             reflected.reflectNextInt(selected)
             reflected.reflectExitArray()
