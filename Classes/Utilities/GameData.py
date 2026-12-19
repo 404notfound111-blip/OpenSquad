@@ -33,13 +33,17 @@ def resourceIdByName(name: str):
 
 
 def characterIdByName(name: str):
-    return _indexByName("characters.csv", name)
+    """Charakter-ID = Nummer unter den BENANNTEN Zeilen (Zeilen ohne Namen zählen nicht, wie bei skins.csv)."""
+    for idx, row in namedRows("characters.csv"):
+        if row.get("Name") == name:
+            return idx
+    return None
 
 
 def characterNameById(characterID: int):
-    rows = _rows("characters.csv")
-    if 0 <= characterID < len(rows):
-        return rows[characterID].get("Name")
+    for idx, row in namedRows("characters.csv"):
+        if idx == characterID:
+            return row.get("Name")
     return None
 
 
