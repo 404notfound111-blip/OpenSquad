@@ -4,13 +4,13 @@
 # ---------------- Belohnung nach jedem Kampf ----------------
 EXP_PER_BATTLE = 300         # XP fÃ¼r den Weltenpfad (Stufen: exp_levels.csv)
 TROPHIES_PER_BATTLE = 20     # TrophÃ¤en fÃ¼r die Trophy League
-GEMS_PER_BATTLE = 1000000000        # Diamanten (resources[0])
+GEMS_PER_BATTLE = 10        # Diamanten (resources[0])
 
 COINS_RESOURCE_ID = 1        # Gold (resources.csv), Obergrenze 500000
-COINS_PER_BATTLE = 10000000
+COINS_PER_BATTLE = 300
 
 ORBS_RESOURCE_ID = 4         # "UnlockTokens" = Orbs, Obergrenze 150
-ORBS_PER_BATTLE = 10
+ORBS_PER_BATTLE = 0
 
 COSMETIC_RESOURCE_ID = 12    # Skins und Pins kosten Cosmetic
 COSMETIC_PER_BATTLE = 500    # 0 = aus
