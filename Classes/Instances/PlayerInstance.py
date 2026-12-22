@@ -26,10 +26,10 @@ class PlayerInstance:
             {"val": 10},
             {"id": 1, "val": 10000},
         ]
-        self.members: list[dict[str, int]] = [
+        self.members: list[dict[str, int]] = [   # Start-Charaktere (benannte Zeile in characters.csv): Barbarian 0, Greg 2, Colt 3
             {"id": 0},
             {"id": 2},
-            {"id": 4},
+            {"id": 3},
         ]
         self.skins: list = []     # gekaufte Skins als globale IDs (5500000 + Index)
         self.pins: list = []      # freigeschaltete Pins als globale IDs (4200000 + Index)
@@ -332,8 +332,6 @@ class PlayerInstance:
             kind, amount = reward["type"], reward["amount"]
             if kind == "AvatarExp":
                 self.addExp(amount)
-            elif kind in ("Gems", "Gem", "Diamonds"):
-                self.addResource(0, amount)
             else:
                 rid = GameData.resourceIdByName(kind)
                 if rid is None:
