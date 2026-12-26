@@ -4,6 +4,7 @@ Classes/DataBase/players.sqlite
 *.log
 dump*.txt
 rawlisten.py
+build
 
 *.apk
 *.idsig
