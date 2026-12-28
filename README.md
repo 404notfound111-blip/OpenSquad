@@ -1,6 +1,6 @@
 # OpenSquad
 
-- An experimental [Squad Busters](https://squadbusters.supercell.com/) server (v1.1516.1) written in Python.
+- A functional [Squad Busters](https://squadbusters.supercell.com/) server (v1.1516.1) written in Python.
 
 ![Screenshot](image-2.png)
 ![Screenshot](image.png)
@@ -33,8 +33,6 @@ How to run on an android phone incase you dont have a pc:
 ## DISCLAIMER
 This Content and any of its Sub-contents are not affiliated with, endorsed, approved or specifically sponsored by Supercell, and Supercell is not responsible for it. For more information, see Supercell's Fan-Content Policy. This is a private server running separately from the official game servers. It’s just for learning and fun — not meant to mess with the original game or cause any issues for the developers.
 
-## Contributions
-This server will not be actively maintained and is not very functional at the moment, but feel free to contribute — all pull requests are welcome!
 
 ## Special Thanks ⭐
 - [S.B](https://www.github.com/PeterHackz) - Original Frida Script
