@@ -18,11 +18,6 @@ class GoHomeMessage(PiranhaMessage):
             receiver["ClientConnection"].db.savePlayer(player)
             print("[GoHomeMessage::] Battle reward granted and saved")
 
-        # GoHome kommt nach jedem Match, auch wenn player.inBattle nicht gesetzt war.
-        # Deshalb hier immer vormerken: die App darf einmal neu geladen werden (siehe LogicTutorialStepsPassedCommand).
-        receiver["ClientConnection"].reloadAfterTutorial = True
-        print("[GoHomeMessage::] Neuladen vorgemerkt")
-
         keep = OwnHomeDataMessage()
         receiver["ClientConnection"].messaging.send(receiver, keep)
 
